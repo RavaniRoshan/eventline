@@ -13,5 +13,6 @@ export default defineConfig({
     setupFiles: ['./tests/setup.ts'],
     include: ['tests/**/*.test.{ts,tsx}'],
     css: false,
+    env: { TZ: 'Asia/Kolkata' },
   },
 });
