@@ -112,3 +112,16 @@ export async function updateEvent(
     }
   });
 }
+
+export async function deleteEvent(id: string, clock: Clock): Promise<void> {
+  await prisma.$transaction(async (transaction) => {
+    const locked = await lockEventRow(transaction, id);
+    if (!locked || locked.deletedAt) {
+      throw new DomainError(404, 'EVENT_NOT_FOUND', 'Event not found');
+    }
+    await transaction.event.update({
+      where: { id },
+      data: { deletedAt: clock.now() },
+    });
+  });
+}
