@@ -114,14 +114,26 @@ development-time dependency chain (`@prisma/config` → `deepmerge-ts`, `effect`
 They are not in the running Express/React code; the offered fix is a major Prisma
 7 upgrade, deliberately not performed mid-kata. No `--force` upgrade was applied.
 
+## Remote verification (GitHub)
+
+- Repository: `https://github.com/RavaniRoshan/eventline` (public).
+- GitHub Actions `CI` run on commit `f56f210`: **all steps green** (format, lint,
+  typecheck, API tests, web tests, build, Playwright install, E2E).
+- GitHub Pages `Deploy site` workflow: succeeded; the site is live at
+  `https://ravaniroshan.github.io/eventline/` and was verified in Chromium
+  (200, correct title and heading, docs navigation, zero console errors or
+  failed requests).
+- Two failures that only reproduced on GitHub were fixed: the API test harness
+  required a local `.env` file (CI supplies env directly), and an E2E hydration
+  race filled the register email before the page mounted.
+
 ## Not run / unverified
 
-- **GitHub Actions CI**: the workflow is committed but was never executed on
-  GitHub from this environment. Local equivalents of every step pass.
 - **Live deployment**: none (no authorization, account or billing access; local
   delivery is sufficient under the PDF).
 - **Docker Compose**: not run locally because this machine has no Docker daemon;
   the same `compose.yaml` was exercised with rootless Podman (`podman-compose`).
+  CI uses a PostgreSQL service container instead.
 - **Firefox/WebKit**: not required; Chromium only.
 - **AI session archive (`prompts/`)**: cannot be produced by the implementing
   agent; the owner must export every session (see `prompts/README.md`).
