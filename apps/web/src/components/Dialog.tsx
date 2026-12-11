@@ -1,3 +1,4 @@
+import { CloseIcon } from './Icons.js';
 import { useEffect, useId, useRef, type ReactNode } from 'react';
 
 const FOCUSABLE =
@@ -67,7 +68,7 @@ export function Dialog({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-ink/40 p-0 sm:items-center sm:p-4"
+      className="dialog-overlay fixed inset-0 z-50 flex items-end justify-center bg-ink/45 p-0 sm:items-center sm:p-4"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget && dismissible) onClose();
       }}
@@ -77,7 +78,7 @@ export function Dialog({
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-t-2xl bg-card p-6 shadow-2xl sm:rounded-2xl"
+        className="dialog-panel max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-t-2xl bg-card p-6 shadow-overlay sm:rounded-2xl"
       >
         <div className="mb-5 flex items-start justify-between gap-4">
           <h2 id={titleId} className="font-display text-2xl font-semibold tracking-tight">
@@ -88,9 +89,9 @@ export function Dialog({
             onClick={onClose}
             disabled={!dismissible}
             aria-label="Close dialog"
-            className="-mr-2 -mt-1 flex h-11 w-11 items-center justify-center rounded-md text-xl text-muted hover:bg-paper disabled:opacity-40"
+            className="-mr-2 -mt-1 flex h-11 w-11 items-center justify-center rounded-md text-muted transition-colors hover:bg-paper hover:text-ink disabled:opacity-40"
           >
-            ×
+            <CloseIcon />
           </button>
         </div>
         {children}

@@ -53,3 +53,21 @@ export function localDayEndIso(date: string): string {
 export function isStarted(startsAt: string, now: Date = new Date()): boolean {
   return new Date(startsAt).getTime() <= now.getTime();
 }
+
+export function formatRelativeStart(startsAt: string, now: Date = new Date()): string {
+  const differenceMs = new Date(startsAt).getTime() - now.getTime();
+  if (differenceMs <= 0) return 'Started';
+
+  const minutes = Math.ceil(differenceMs / 60_000);
+  if (minutes < 60) return `Starts in ${minutes} min`;
+
+  const hours = Math.ceil(differenceMs / 3_600_000);
+  if (hours < 24) return `Starts in ${hours} h`;
+
+  const days = Math.ceil(differenceMs / 86_400_000);
+  if (days < 7) return `Starts in ${days} d`;
+
+  if (days < 60) return `Starts in ${Math.ceil(days / 7)} w`;
+
+  return `Starts in ${Math.max(2, Math.round(days / 30))} mo`;
+}
