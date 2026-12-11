@@ -76,11 +76,11 @@ describe('booking dialog', () => {
     ]);
     const { user } = await openBookingDialog();
 
-    expect(screen.getByText('5 seats available')).toBeInTheDocument();
-    expect(screen.getByText('₹250.00')).toBeInTheDocument();
+    expect(screen.getByText(/5 seats available for booking/)).toBeInTheDocument();
+    expect(screen.getByText(/subtotal: ₹250\.00/i)).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Increase tickets' }));
     expect(screen.getByLabelText('Number of tickets')).toHaveValue(2);
-    expect(screen.getByText('₹500.00')).toBeInTheDocument();
+    expect(screen.getByText(/subtotal: ₹500\.00/i)).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: 'Confirm booking' }));
 

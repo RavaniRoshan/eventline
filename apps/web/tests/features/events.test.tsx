@@ -44,11 +44,23 @@ describe('events catalogue', () => {
           jsonResponse({
             data: [
               eventFixture(),
-              eventFixture({ id: 'event-2', code: 'SOLO-1', name: 'Sold Out Show', seatsAvailable: 0 }),
+              eventFixture({
+                id: 'event-2',
+                code: 'SOLO-1',
+                name: 'Sold Out Show',
+                venue: 'Ravindra Bharathi',
+                category: 'theatre',
+                pricePaise: 50_000,
+                seatsAvailable: 0,
+              }),
               eventFixture({
                 id: 'event-3',
                 code: 'STARTED-1',
                 name: 'Started Show',
+                venue: 'Gachibowli Stadium',
+                category: 'sports',
+                pricePaise: 75_000,
+                seatsAvailable: 30,
                 startsAt: new Date(Date.now() - 1000).toISOString(),
               }),
             ],
@@ -75,6 +87,7 @@ describe('events catalogue', () => {
       { match: '/api/events', respond: () => jsonResponse({ data: [] }) },
     ]);
     const user = await signIn();
+    await screen.findByLabelText('Search by name');
 
     await user.type(screen.getByLabelText('Search by name'), 'react');
     await user.type(screen.getByLabelText('Search by venue'), 'hicc');
