@@ -58,8 +58,18 @@ export function EventFormDialog({
       if (mode === 'create') {
         return createEvent({ ...payload, seatsAvailable: payload.seatsAvailable ?? 0 }, token);
       }
-      const { seatsAvailable: _seats, ...metadata } = payload;
-      return updateEvent(event!.id, metadata, token);
+      return updateEvent(
+        event!.id,
+        {
+          code: payload.code,
+          name: payload.name,
+          venue: payload.venue,
+          category: payload.category,
+          startsAt: payload.startsAt,
+          pricePaise: payload.pricePaise,
+        },
+        token,
+      );
     },
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ['events'] });

@@ -25,7 +25,7 @@ function sessionBody(role: 'USER' | 'ADMIN' = 'USER') {
 }
 
 function routedFetch(routes: Array<[string, () => Response]>) {
-  return vi.fn(async (input: unknown) => {
+  return vi.fn(async (input: string, _init: RequestInit = {}) => {
     const url = String(input);
     for (const [prefix, respond] of routes) {
       if (url.startsWith(prefix)) return respond();
@@ -67,9 +67,9 @@ describe('authentication UI', () => {
     await user.click(screen.getByRole('button', { name: 'Sign in' }));
 
     expect(await screen.findByRole('heading', { name: /upcoming events/i })).toBeInTheDocument();
-    const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
+    const [url, init] = fetchMock.mock.calls[0]!;
     expect(url).toBe('/api/auth/login');
-    expect(JSON.parse(String(init.body))).toEqual({
+    expect(JSON.parse(String(init?.body))).toEqual({
       email: 'ada@example.com',
       password: 'correct horse battery',
     });
