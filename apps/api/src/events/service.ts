@@ -3,7 +3,8 @@ import { isUniqueConstraintError } from '../shared/db-errors.js';
 import { DomainError } from '../shared/errors.js';
 import { prisma } from '../db/prisma.js';
 import { toEventDto, type EventDto } from './dto.js';
-import type { CreateEventInput, SearchEventsInput } from './schemas.js';
+import type { CreateEventInput, SearchEventsInput, UpdateEventInput } from './schemas.js';
+import { lockEventRow } from './locking.js';
 
 export function assertFutureStart(startsAt: Date, clock: Clock): void {
   if (startsAt.getTime() <= clock.now().getTime()) {
@@ -73,4 +74,41 @@ export async function searchEvents(
     orderBy: [{ startsAt: 'asc' }, { id: 'asc' }],
   });
   return events.map(toEventDto);
+}
+
+export async function updateEvent(
+  id: string,
+  input: UpdateEventInput,
+  clock: Clock,
+): Promise<EventDto> {
+  return prisma.$transaction(async (transaction) => {
+    const locked = await lockEventRow(transaction, id);
+    if (!locked || locked.deletedAt) {
+      throw new DomainError(404, 'EVENT_NOT_FOUND', 'Event not found');
+    }
+    if (locked.startsAt.getTime() <= clock.now().getTime()) {
+      throw new DomainError(409, 'EVENT_STARTED', 'Started events cannot be modified');
+    }
+    assertFutureStart(input.startsAt, clock);
+
+    try {
+      const updated = await transaction.event.update({
+        where: { id },
+        data: {
+          code: input.code,
+          name: input.name,
+          venue: input.venue,
+          category: input.category,
+          startsAt: input.startsAt,
+          pricePaise: input.pricePaise,
+        },
+      });
+      return toEventDto(updated);
+    } catch (error) {
+      if (isUniqueConstraintError(error, 'code')) {
+        throw new DomainError(409, 'EVENT_CODE_TAKEN', 'An event with this code already exists');
+      }
+      throw error;
+    }
+  });
 }

@@ -109,3 +109,7 @@ export const searchEventsQuerySchema = z
 export type CreateEventInput = z.infer<typeof createEventSchema>;
 export type UpdateEventInput = z.infer<typeof updateEventSchema>;
 export type SearchEventsInput = z.infer<typeof searchEventsQuerySchema>;
+
+export const eventIdParamSchema = z.strictObject({
+  id: z.uuid('Event id must be a valid UUID'),
+});
