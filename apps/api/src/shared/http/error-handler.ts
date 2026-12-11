@@ -32,6 +32,19 @@ export const errorHandler: ErrorRequestHandler = (error, _request, response, _ne
     return;
   }
 
+  if (
+    error &&
+    typeof error === 'object' &&
+    'type' in error &&
+    (error as { type?: string }).type === 'entity.too.large'
+  ) {
+    response.status(413).json({
+      error: { code: 'PAYLOAD_TOO_LARGE', message: 'Request body is too large' },
+      requestId,
+    });
+    return;
+  }
+
   console.error('Unhandled request error', {
     requestId,
     name: error instanceof Error ? error.name : 'UnknownError',
