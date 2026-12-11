@@ -16,6 +16,7 @@
     "db:down": "docker compose down",
     "db:migrate": "npm run db:migrate -w @eventline/api",
     "db:deploy": "npm run db:deploy -w @eventline/api",
+    "postinstall": "npm run db:generate -w @eventline/api",
     "db:seed": "npm run db:seed -w @eventline/api",
     "admin:create": "npm run admin:create -w @eventline/api",
     "dev:api": "npm run dev -w @eventline/api",
