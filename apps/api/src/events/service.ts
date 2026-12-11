@@ -37,3 +37,11 @@ export async function createEvent(input: CreateEventInput, clock: Clock): Promis
     throw error;
   }
 }
+
+export async function listUpcomingEvents(clock: Clock): Promise<EventDto[]> {
+  const events = await prisma.event.findMany({
+    where: { deletedAt: null, startsAt: { gt: clock.now() } },
+    orderBy: [{ startsAt: 'asc' }, { id: 'asc' }],
+  });
+  return events.map(toEventDto);
+}
