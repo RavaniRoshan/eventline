@@ -1,9 +1,11 @@
 export function SeatMeter({
   available,
   capacity,
+  detailed = false,
 }: {
   available: number;
   capacity: number;
+  detailed?: boolean;
 }) {
   const soldOut = available === 0;
   const ratio = capacity > 0 ? available / capacity : 0;
@@ -14,7 +16,11 @@ export function SeatMeter({
     <div className="space-y-1.5">
       <div className="flex items-baseline justify-between gap-2 text-xs">
         <span className={soldOut ? 'text-muted' : low ? 'font-medium text-warn' : 'text-muted'}>
-          {soldOut ? 'Sold out' : `${available} seats available`}
+          {soldOut
+            ? 'Sold out'
+            : detailed
+              ? `${available} of ${capacity} seats available`
+              : `${available} seats available`}
         </span>
         {low ? <span className="meta text-warn">Selling fast</span> : null}
       </div>

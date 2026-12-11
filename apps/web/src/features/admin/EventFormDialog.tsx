@@ -56,7 +56,10 @@ export function EventFormDialog({
       seatsAvailable?: number;
     }) => {
       if (mode === 'create') {
-        return createEvent({ ...payload, seatsAvailable: payload.seatsAvailable ?? 0 }, token);
+        return createEvent(
+          { ...payload, seatsAvailable: payload.seatsAvailable ?? 0 },
+          token,
+        );
       }
       return updateEvent(
         event!.id,
@@ -88,7 +91,9 @@ export function EventFormDialog({
                 : (detail.field as keyof FormValues);
           fieldErrors[field] = detail.message;
         }
-        setErrors(Object.keys(fieldErrors).length > 0 ? fieldErrors : { general: caught.message });
+        setErrors(
+          Object.keys(fieldErrors).length > 0 ? fieldErrors : { general: caught.message },
+        );
       } else {
         setErrors({ general: 'Something went wrong. Please try again.' });
       }
@@ -111,7 +116,10 @@ export function EventFormDialog({
     }
 
     const seatsAvailable = Number(values.seats);
-    if (mode === 'create' && (!/^\d+$/.test(values.seats) || !Number.isInteger(seatsAvailable))) {
+    if (
+      mode === 'create' &&
+      (!/^\d+$/.test(values.seats) || !Number.isInteger(seatsAvailable))
+    ) {
       nextErrors.seats = 'Enter a whole number of seats.';
     }
 
@@ -136,7 +144,7 @@ export function EventFormDialog({
       onClose={onClose}
       dismissible={!mutation.isPending}
     >
-      <form className="space-y-4" onSubmit={handleSubmit} noValidate>
+      <form className="space-y-5" onSubmit={handleSubmit} noValidate>
         {errors.general ? (
           <div
             role="alert"
@@ -145,51 +153,62 @@ export function EventFormDialog({
             {errors.general}
           </div>
         ) : null}
-        <TextField
-          label="Event code"
-          value={values.code}
-          onChange={(changeEvent) => update('code', changeEvent.target.value)}
-          error={errors.code}
-          data-autofocus
-        />
-        <TextField
-          label="Name"
-          value={values.name}
-          onChange={(changeEvent) => update('name', changeEvent.target.value)}
-          error={errors.name}
-        />
-        <TextField
-          label="Venue"
-          value={values.venue}
-          onChange={(changeEvent) => update('venue', changeEvent.target.value)}
-          error={errors.venue}
-        />
-        <TextField
-          label="Category"
-          list="admin-category-suggestions"
-          value={values.category}
-          onChange={(changeEvent) => update('category', changeEvent.target.value)}
-          error={errors.category}
-        />
-        <datalist id="admin-category-suggestions">
-          {['concert', 'conference', 'sports', 'theatre', 'workshop'].map((category) => (
-            <option key={category} value={category} />
-          ))}
-        </datalist>
-        <TextField
-          label="Date and time"
-          type="datetime-local"
-          value={values.startsAt}
-          onChange={(changeEvent) => update('startsAt', changeEvent.target.value)}
-          error={errors.startsAt}
-        />
+
         <div className="grid gap-4 sm:grid-cols-2">
+          <TextField
+            label="Event code"
+            value={values.code}
+            onChange={(changeEvent) => update('code', changeEvent.target.value)}
+            error={errors.code}
+            hint="3-32 characters, stored uppercase."
+            data-autofocus
+          />
+          <TextField
+            label="Category"
+            list="admin-category-suggestions"
+            value={values.category}
+            onChange={(changeEvent) => update('category', changeEvent.target.value)}
+            error={errors.category}
+            hint="A slug such as conference."
+          />
+          <datalist id="admin-category-suggestions">
+            {['concert', 'conference', 'sports', 'theatre', 'workshop'].map((category) => (
+              <option key={category} value={category} />
+            ))}
+          </datalist>
+          <div className="sm:col-span-2">
+            <TextField
+              label="Name"
+              value={values.name}
+              onChange={(changeEvent) => update('name', changeEvent.target.value)}
+              error={errors.name}
+            />
+          </div>
+          <div className="sm:col-span-2">
+            <TextField
+              label="Venue"
+              value={values.venue}
+              onChange={(changeEvent) => update('venue', changeEvent.target.value)}
+              error={errors.venue}
+            />
+          </div>
+          <div className="sm:col-span-2">
+            <TextField
+              label="Date and time"
+              type="datetime-local"
+              value={values.startsAt}
+              onChange={(changeEvent) => update('startsAt', changeEvent.target.value)}
+              error={errors.startsAt}
+              hint="Shown in your local timezone."
+            />
+          </div>
           <TextField
             label="Price (₹)"
             inputMode="decimal"
             value={values.price}
             onChange={(changeEvent) => update('price', changeEvent.target.value)}
             error={errors.price}
+            hint="Stored as integer paise."
           />
           {mode === 'create' ? (
             <TextField
@@ -199,15 +218,26 @@ export function EventFormDialog({
               value={values.seats}
               onChange={(changeEvent) => update('seats', changeEvent.target.value)}
               error={errors.seats}
+              hint="Initial capacity equals this value."
             />
           ) : null}
         </div>
-        <div className="flex flex-col-reverse gap-3 pt-2 sm:flex-row sm:justify-end">
-          <Button type="button" variant="secondary" onClick={onClose} disabled={mutation.isPending}>
+
+        <div className="flex flex-col-reverse gap-3 border-t border-line pt-4 sm:flex-row sm:justify-end">
+          <Button
+            type="button"
+            variant="secondary"
+            onClick={onClose}
+            disabled={mutation.isPending}
+          >
             Keep editing
           </Button>
           <Button type="submit" disabled={mutation.isPending}>
-            {mutation.isPending ? 'Saving…' : mode === 'create' ? 'Create event' : 'Save changes'}
+            {mutation.isPending
+              ? 'Saving…'
+              : mode === 'create'
+                ? 'Create event'
+                : 'Save changes'}
           </Button>
         </div>
       </form>

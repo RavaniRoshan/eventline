@@ -119,6 +119,28 @@ describe('events catalogue', () => {
     });
   });
 
+  it('applies a quick preset and removes an individual active filter', async () => {
+    const fetchMock = stubFetch([
+      loginRoute,
+      { match: '/api/events/search', respond: () => jsonResponse({ data: [eventFixture()] }) },
+      { match: '/api/events', respond: () => jsonResponse({ data: [] }) },
+    ]);
+    const user = await signIn();
+    await screen.findByLabelText('Search by name');
+
+    await user.click(screen.getByRole('button', { name: 'Under ₹500' }));
+    await waitFor(() => {
+      expect(
+        fetchMock.mock.calls.some(([url]) => String(url) === '/api/events/search?maxPricePaise=50000'),
+      ).toBe(true);
+    });
+
+    await user.click(screen.getByRole('button', { name: /max ₹500/i }));
+    await waitFor(() => {
+      expect(fetchMock.mock.calls.at(-1)?.[0]).toBe('/api/events');
+    });
+  });
+
   it('rejects an invalid price without changing the request', async () => {
     const fetchMock = stubFetch([
       loginRoute,

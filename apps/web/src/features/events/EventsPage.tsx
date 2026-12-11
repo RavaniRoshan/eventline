@@ -1,8 +1,10 @@
-import { useQuery } from '@tanstack/react-query';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { useState, useMemo, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
 
 import { Button } from '../../components/Button.js';
+import { EmptyState } from '../../components/EmptyState.js';
+import { Skeleton } from '../../components/Skeleton.js';
 import { TextField } from '../../components/TextField.js';
 import { useNow } from '../../hooks/useNow.js';
 import { parseRupeesToPaise } from '../../lib/money.js';
@@ -20,12 +22,29 @@ import { EventCard } from './EventCard.js';
 
 const CATEGORY_SUGGESTIONS = ['concert', 'conference', 'sports', 'theatre', 'workshop'];
 
+const FILTER_CHIPS: Array<{ key: keyof EventFilters; label: (value: string) => string }> = [
+  { key: 'name', label: (value) => `Name: ${value}` },
+  { key: 'venue', label: (value) => `Venue: ${value}` },
+  { key: 'category', label: (value) => `Category: ${value}` },
+  { key: 'fromDate', label: (value) => `From ${value}` },
+  { key: 'toDate', label: (value) => `To ${value}` },
+  { key: 'minPrice', label: (value) => `Min ₹${value}` },
+  { key: 'maxPrice', label: (value) => `Max ₹${value}` },
+];
+
 function toSearchParams(filters: EventFilters): URLSearchParams {
   const params = new URLSearchParams();
   for (const [field, value] of Object.entries(filters)) {
     if (value.trim()) params.set(field, value.trim());
   }
   return params;
+}
+
+function localDate(daysFromToday = 0): string {
+  const date = new Date();
+  date.setDate(date.getDate() + daysFromToday);
+  const pad = (value: number) => String(value).padStart(2, '0');
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 }
 
 function EventFiltersForm({
@@ -147,43 +166,156 @@ function EventFiltersForm({
   );
 }
 
+function EventGridSkeleton() {
+  return (
+    <section aria-label="Event results" aria-busy="true">
+      <p role="status" className="sr-only">
+        Loading events…
+      </p>
+      <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+        {Array.from({ length: 6 }, (_, index) => (
+          <div
+            key={index}
+            className="overflow-hidden rounded-card border border-line bg-card"
+          >
+            <Skeleton className="aspect-[16/10] rounded-none" />
+            <div className="space-y-3 p-5">
+              <Skeleton className="h-3 w-24" />
+              <Skeleton className="h-5 w-3/4" />
+              <Skeleton className="h-4 w-1/2" />
+              <Skeleton className="h-14 w-full" />
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export function EventsPage() {
   const { token } = useAuth();
   const [searchParams, setSearchParams] = useSearchParams();
   const key = searchParams.toString();
-  const filters = useMemo(() => filtersFromSearchParams(new URLSearchParams(key)), [key]);
+  const filters = useMemo(
+    () => filtersFromSearchParams(new URLSearchParams(key)),
+    [key],
+  );
   const [bookingEvent, setBookingEvent] = useState<EventDto | null>(null);
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const now = useNow();
 
   const eventsQuery = useQuery({
     queryKey: ['events', key],
     queryFn: ({ signal }) => fetchEvents(filters, token, signal),
     enabled: Boolean(token),
+    placeholderData: keepPreviousData,
   });
 
   const hasFilters = hasActiveFilters(filters);
   const events = eventsQuery.data ?? [];
+  const activeBookingEvent = bookingEvent
+    ? (events.find((event) => event.id === bookingEvent.id) ?? bookingEvent)
+    : null;
+  const activeChips = FILTER_CHIPS.flatMap(({ key: field, label }) => {
+    const value = filters[field];
+    return value ? [{ field, label: label(value) }] : [];
+  });
+
+  function removeFilter(field: keyof EventFilters) {
+    const next = new URLSearchParams(searchParams);
+    next.delete(field);
+    setSearchParams(next);
+  }
 
   return (
-    <div className="space-y-8">
-      <header className="space-y-1">
-        <h1 className="font-display text-3xl font-semibold tracking-tight">Upcoming events</h1>
-        <p className="text-sm text-muted">
-          Find something worth leaving the house for. All events are fictional demo data.
-        </p>
+    <div className="space-y-7">
+      <header className="flex flex-wrap items-end justify-between gap-4">
+        <div className="space-y-1">
+          <h1 className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">
+            Upcoming events
+          </h1>
+          <p className="max-w-xl text-sm text-muted">
+            Find something worth leaving the house for. Every event here is fictional demo
+            data.
+          </p>
+        </div>
       </header>
 
-      <EventFiltersForm
-        key={key}
-        filters={filters}
-        onApply={(next) => setSearchParams(toSearchParams(next))}
-        onClear={() => setSearchParams(new URLSearchParams())}
-      />
+      <section aria-labelledby="filters-heading" className="space-y-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <h2 id="filters-heading" className="meta">
+            Filter the listings
+          </h2>
+          <div className="ml-auto flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() =>
+                setSearchParams(
+                  toSearchParams({ ...filters, fromDate: localDate(), toDate: localDate(7) }),
+                )
+              }
+              className="rounded-full border border-line bg-card px-3 py-1.5 text-xs font-medium transition-colors hover:border-accent hover:text-accent"
+            >
+              Next 7 days
+            </button>
+            <button
+              type="button"
+              onClick={() => setSearchParams(toSearchParams({ ...filters, maxPrice: '0' }))}
+              className="rounded-full border border-line bg-card px-3 py-1.5 text-xs font-medium transition-colors hover:border-accent hover:text-accent"
+            >
+              Free
+            </button>
+            <button
+              type="button"
+              onClick={() => setSearchParams(toSearchParams({ ...filters, maxPrice: '500' }))}
+              className="rounded-full border border-line bg-card px-3 py-1.5 text-xs font-medium transition-colors hover:border-accent hover:text-accent"
+            >
+              Under ₹500
+            </button>
+            <button
+              type="button"
+              aria-expanded={filtersOpen}
+              aria-controls="filters-panel"
+              onClick={() => setFiltersOpen((open) => !open)}
+              className="rounded-full border border-accent/30 bg-accent-soft px-3 py-1.5 text-xs font-semibold text-accent lg:hidden"
+            >
+              {filtersOpen ? 'Hide filters' : 'Filters'}
+            </button>
+          </div>
+        </div>
+
+        {activeChips.length > 0 ? (
+          <ul aria-label="Active filters" className="flex flex-wrap gap-2">
+            {activeChips.map((chip) => (
+              <li key={chip.field}>
+                <button
+                  type="button"
+                  onClick={() => removeFilter(chip.field)}
+                  className="group inline-flex items-center gap-1.5 rounded-full border border-accent/25 bg-accent-soft px-3 py-1 text-xs font-medium text-accent transition-colors hover:border-accent"
+                >
+                  {chip.label}
+                  <span aria-hidden="true" className="text-accent/70 group-hover:text-accent">
+                    ×
+                  </span>
+                  <span className="sr-only">Remove filter</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+
+        <div id="filters-panel" className={filtersOpen ? 'block' : 'hidden lg:block'}>
+          <EventFiltersForm
+            key={key}
+            filters={filters}
+            onApply={(next) => setSearchParams(toSearchParams(next))}
+            onClear={() => setSearchParams(new URLSearchParams())}
+          />
+        </div>
+      </section>
 
       {eventsQuery.isPending ? (
-        <p role="status" className="text-sm text-muted">
-          Loading events…
-        </p>
+        <EventGridSkeleton />
       ) : eventsQuery.isError ? (
         <div
           role="alert"
@@ -195,26 +327,48 @@ export function EventsPage() {
           </Button>
         </div>
       ) : events.length === 0 ? (
-        <p className="rounded-card border border-dashed border-line p-8 text-center text-sm text-muted">
-          {hasFilters ? 'No events match your filters.' : 'No events are scheduled yet.'}
-        </p>
+        <EmptyState
+          title={hasFilters ? 'No events match those filters' : 'Nothing on the calendar yet'}
+          description={
+            hasFilters
+              ? 'Try widening the date or price range, or clear one of the filters.'
+              : 'New listings will appear here as soon as they are published.'
+          }
+          action={
+            hasFilters ? (
+              <Button variant="secondary" onClick={() => setSearchParams(new URLSearchParams())}>
+                Clear filters
+              </Button>
+            ) : undefined
+          }
+        />
       ) : (
-        <section aria-label="Event results" className="space-y-4">
+        <section
+          aria-label="Event results"
+          className="space-y-4"
+          aria-busy={eventsQuery.isFetching}
+        >
           <p className="text-sm text-muted" aria-live="polite">
             {events.length} {events.length === 1 ? 'event' : 'events'}
+            {eventsQuery.isFetching ? ' · updating…' : ''}
           </p>
           <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-            {events.map((event) => (
+            {events.map((event, index) => (
               <li key={event.id}>
-                <EventCard event={event} now={now} onBook={setBookingEvent} />
+                <EventCard
+                  event={event}
+                  now={now}
+                  index={index}
+                  onBook={setBookingEvent}
+                />
               </li>
             ))}
           </ul>
         </section>
       )}
 
-      {bookingEvent ? (
-        <BookingDialog event={bookingEvent} onClose={() => setBookingEvent(null)} />
+      {activeBookingEvent ? (
+        <BookingDialog event={activeBookingEvent} onClose={() => setBookingEvent(null)} />
       ) : null}
     </div>
   );
