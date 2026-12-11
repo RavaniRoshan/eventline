@@ -113,3 +113,13 @@ export type SearchEventsInput = z.infer<typeof searchEventsQuerySchema>;
 export const eventIdParamSchema = z.strictObject({
   id: z.uuid('Event id must be a valid UUID'),
 });
+
+export const addSeatsSchema = z.strictObject({
+  seats: z
+    .number()
+    .int('Seats must be a whole number')
+    .min(1, 'Seats must be at least 1')
+    .max(1_000_000, 'Seats exceed the supported maximum'),
+});
+
+export type AddSeatsInput = z.infer<typeof addSeatsSchema>;

@@ -125,3 +125,29 @@ export async function deleteEvent(id: string, clock: Clock): Promise<void> {
     });
   });
 }
+
+export async function addSeats(id: string, seats: number, clock: Clock): Promise<EventDto> {
+  return prisma.$transaction(async (transaction) => {
+    const locked = await lockEventRow(transaction, id);
+    if (!locked || locked.deletedAt) {
+      throw new DomainError(404, 'EVENT_NOT_FOUND', 'Event not found');
+    }
+    if (locked.startsAt.getTime() <= clock.now().getTime()) {
+      throw new DomainError(409, 'EVENT_STARTED', 'Started events cannot be modified');
+    }
+    if (locked.capacity + seats > 1_000_000) {
+      throw new DomainError(400, 'VALIDATION_ERROR', 'Request validation failed', [
+        { field: 'seats', message: 'Adding these seats would exceed the capacity limit' },
+      ]);
+    }
+
+    const updated = await transaction.event.update({
+      where: { id },
+      data: {
+        capacity: { increment: seats },
+        seatsAvailable: { increment: seats },
+      },
+    });
+    return toEventDto(updated);
+  });
+}
