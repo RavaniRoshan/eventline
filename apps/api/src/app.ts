@@ -1,10 +1,17 @@
 import express from 'express';
 
 import { authRouter } from './auth/routes.js';
+import { eventsRouter } from './events/routes.js';
+import { systemClock, type Clock } from './shared/clock.js';
 import { errorHandler, notFoundHandler } from './shared/http/error-handler.js';
 import { requestId } from './shared/http/request-id.js';
 
-export function createApp() {
+export interface AppOptions {
+  clock?: Clock;
+}
+
+export function createApp(options: AppOptions = {}) {
+  const clock = options.clock ?? systemClock;
   const app = express();
   app.disable('x-powered-by');
 
@@ -16,6 +23,7 @@ export function createApp() {
   });
 
   app.use('/api/auth', authRouter());
+  app.use('/api/events', eventsRouter({ clock }));
 
   app.use(notFoundHandler);
   app.use(errorHandler);

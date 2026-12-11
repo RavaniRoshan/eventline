@@ -28,7 +28,7 @@ describe('POST /api/events', () => {
 
     expect(response.status).toBe(201);
     expect(response.body.data).toMatchObject({
-      code: 'AWS-2026',
+      code: 'AW-2026',
       name: 'AWS Summit',
       venue: 'HICC, Hyderabad',
       category: 'conference',
@@ -39,7 +39,7 @@ describe('POST /api/events', () => {
     });
     expect(response.body.data.id).toEqual(expect.any(String));
 
-    const stored = await prisma.event.findUnique({ where: { code: 'AWS-2026' } });
+    const stored = await prisma.event.findUnique({ where: { code: 'AW-2026' } });
     expect(stored).not.toBeNull();
     expect(stored!.capacity).toBe(100);
     expect(stored!.seatsAvailable).toBe(100);

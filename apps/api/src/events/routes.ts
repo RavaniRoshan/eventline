@@ -1,0 +1,19 @@
+import { Router } from 'express';
+
+import { authenticate, requireRole } from '../auth/middleware.js';
+import type { Clock } from '../shared/clock.js';
+import { parseBody } from '../shared/validation.js';
+import { createEventSchema } from './schemas.js';
+import { createEvent } from './service.js';
+
+export function eventsRouter({ clock }: { clock: Clock }): Router {
+  const router = Router();
+
+  router.post('/', authenticate, requireRole('ADMIN'), async (request, response) => {
+    const input = parseBody(createEventSchema, request.body);
+    const event = await createEvent(input, clock);
+    response.status(201).json({ data: event });
+  });
+
+  return router;
+}
