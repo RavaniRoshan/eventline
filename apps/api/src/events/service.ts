@@ -3,7 +3,7 @@ import { isUniqueConstraintError } from '../shared/db-errors.js';
 import { DomainError } from '../shared/errors.js';
 import { prisma } from '../db/prisma.js';
 import { toEventDto, type EventDto } from './dto.js';
-import type { CreateEventInput } from './schemas.js';
+import type { CreateEventInput, SearchEventsInput } from './schemas.js';
 
 export function assertFutureStart(startsAt: Date, clock: Clock): void {
   if (startsAt.getTime() <= clock.now().getTime()) {
@@ -41,6 +41,35 @@ export async function createEvent(input: CreateEventInput, clock: Clock): Promis
 export async function listUpcomingEvents(clock: Clock): Promise<EventDto[]> {
   const events = await prisma.event.findMany({
     where: { deletedAt: null, startsAt: { gt: clock.now() } },
+    orderBy: [{ startsAt: 'asc' }, { id: 'asc' }],
+  });
+  return events.map(toEventDto);
+}
+
+export async function searchEvents(
+  filters: SearchEventsInput,
+  clock: Clock,
+): Promise<EventDto[]> {
+  const events = await prisma.event.findMany({
+    where: {
+      deletedAt: null,
+      startsAt: {
+        gt: clock.now(),
+        ...(filters.from ? { gte: filters.from } : {}),
+        ...(filters.to ? { lte: filters.to } : {}),
+      },
+      ...(filters.name ? { name: { contains: filters.name, mode: 'insensitive' } } : {}),
+      ...(filters.venue ? { venue: { contains: filters.venue, mode: 'insensitive' } } : {}),
+      ...(filters.category ? { category: filters.category } : {}),
+      ...(filters.minPricePaise !== undefined || filters.maxPricePaise !== undefined
+        ? {
+            pricePaise: {
+              ...(filters.minPricePaise !== undefined ? { gte: filters.minPricePaise } : {}),
+              ...(filters.maxPricePaise !== undefined ? { lte: filters.maxPricePaise } : {}),
+            },
+          }
+        : {}),
+    },
     orderBy: [{ startsAt: 'asc' }, { id: 'asc' }],
   });
   return events.map(toEventDto);

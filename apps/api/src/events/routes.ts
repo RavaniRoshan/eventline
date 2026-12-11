@@ -3,14 +3,20 @@ import { Router } from 'express';
 import { authenticate, requireRole } from '../auth/middleware.js';
 import type { Clock } from '../shared/clock.js';
 import { parseBody } from '../shared/validation.js';
-import { createEventSchema } from './schemas.js';
-import { createEvent, listUpcomingEvents } from './service.js';
+import { createEventSchema, searchEventsQuerySchema } from './schemas.js';
+import { createEvent, listUpcomingEvents, searchEvents } from './service.js';
 
 export function eventsRouter({ clock }: { clock: Clock }): Router {
   const router = Router();
 
   router.get('/', authenticate, async (_request, response) => {
     const events = await listUpcomingEvents(clock);
+    response.status(200).json({ data: events });
+  });
+
+  router.get('/search', authenticate, async (request, response) => {
+    const filters = parseBody(searchEventsQuerySchema, request.query);
+    const events = await searchEvents(filters, clock);
     response.status(200).json({ data: events });
   });
 

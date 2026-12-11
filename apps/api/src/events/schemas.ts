@@ -71,5 +71,41 @@ export const updateEventSchema = z.strictObject({
   pricePaise: pricePaiseSchema,
 });
 
+const nonNegativeIntegerQuery = (label: string, max: number) =>
+  z
+    .string()
+    .trim()
+    .regex(/^\d+$/, `${label} must be a non-negative integer`)
+    .transform(Number)
+    .pipe(z.number().int().max(max, `${label} is too large`));
+
+export const searchEventsQuerySchema = z
+  .strictObject({
+    name: z.string().trim().min(1).max(200).optional(),
+    venue: z.string().trim().min(1).max(200).optional(),
+    category: eventCategorySchema.optional(),
+    from: isoDateTimeSchema.optional(),
+    to: isoDateTimeSchema.optional(),
+    minPricePaise: nonNegativeIntegerQuery('minPricePaise', 100_000_000).optional(),
+    maxPricePaise: nonNegativeIntegerQuery('maxPricePaise', 100_000_000).optional(),
+  })
+  .superRefine((value, ctx) => {
+    if (value.from && value.to && value.from.getTime() > value.to.getTime()) {
+      ctx.addIssue({ code: 'custom', path: ['from'], message: 'from must not be after to' });
+    }
+    if (
+      value.minPricePaise !== undefined &&
+      value.maxPricePaise !== undefined &&
+      value.minPricePaise > value.maxPricePaise
+    ) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['minPricePaise'],
+        message: 'minPricePaise must not exceed maxPricePaise',
+      });
+    }
+  });
+
 export type CreateEventInput = z.infer<typeof createEventSchema>;
 export type UpdateEventInput = z.infer<typeof updateEventSchema>;
+export type SearchEventsInput = z.infer<typeof searchEventsQuerySchema>;
