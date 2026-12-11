@@ -54,3 +54,23 @@ Commits assisted by this agent carry:
 `Co-authored-by: Kimi Code <kimi@users.noreply.github.com>`.
 The owner must archive every AI session in `prompts/`; this agent cannot export
 its own running session and will report that as an owner-only step.
+
+## Operational details fixed during the build
+
+- **Health** is a readiness probe: a minimal `SELECT 1`; the endpoint returns
+  `503` when the database is unreachable. It is also the deployment smoke URL.
+- **Auth rate limit**: 50 requests per 15 minutes per IP, per process. In-memory
+  store only; a multi-instance deployment would need a shared store.
+- **Transactions** use READ COMMITTED with explicit 15 s `timeout`/`maxWait`.
+  Lock order is always event first, then booking.
+- **Test databases**: the API harness refuses any `DATABASE_URL` whose database
+  name does not end in `_test` before truncating. Playwright uses the same
+  dedicated test database with its own truncation and fixtures.
+- **Admin deletion** is allowed even for started events because it only hides
+  the event and never alters bookings; updates and seat additions are not
+  allowed once an event has started.
+- **Booking history order** is `bookedAt` descending, then `id` descending.
+- **Event rescheduling** changes cancellation eligibility because the current
+  `startsAt` is authoritative; price snapshots are unaffected.
+- **JWT storage** is in memory on the SPA (reload signs out); there is no
+  refresh or revocation mechanism in this kata.

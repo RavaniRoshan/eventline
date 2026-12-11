@@ -20,6 +20,7 @@
     "admin:create": "npm run admin:create -w @eventline/api",
     "dev:api": "npm run dev -w @eventline/api",
     "dev:web": "npm run dev -w @eventline/web",
+    "dev": "node scripts/dev.mjs",
     "test": "npm run test -w @eventline/api && npm run test -w @eventline/web",
     "test:unit": "npm run test:unit -w @eventline/api",
     "test:integration": "npm run test:integration -w @eventline/api",
