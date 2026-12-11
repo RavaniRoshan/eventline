@@ -61,10 +61,7 @@ export function renderApp(initialPath: string) {
   );
 }
 
-export async function signIn({
-  role = 'USER' as 'USER' | 'ADMIN',
-  initialPath = '/login',
-}: { role?: 'USER' | 'ADMIN'; initialPath?: string } = {}) {
+export async function signIn({ initialPath = '/login' }: { initialPath?: string } = {}) {
   const user = userEvent.setup();
   renderApp(initialPath);
   await user.type(await screen.findByLabelText('Email'), 'ada@example.com');
