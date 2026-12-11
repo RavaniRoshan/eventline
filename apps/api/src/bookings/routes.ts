@@ -5,7 +5,7 @@ import { eventIdParamSchema } from '../events/schemas.js';
 import type { Clock } from '../shared/clock.js';
 import { parseBody } from '../shared/validation.js';
 import { bookTicketsSchema } from './schemas.js';
-import { bookTickets } from './service.js';
+import { bookTickets, listMyBookings } from './service.js';
 
 export function bookingsRouter({ clock }: { clock: Clock }): Router {
   const router = Router();
@@ -15,6 +15,11 @@ export function bookingsRouter({ clock }: { clock: Clock }): Router {
     const { tickets } = parseBody(bookTicketsSchema, request.body);
     const booking = await bookTickets(id, currentUser(request).id, tickets, clock);
     response.status(201).json({ data: booking });
+  });
+
+  router.get('/bookings/me', authenticate, async (request, response) => {
+    const bookings = await listMyBookings(currentUser(request).id);
+    response.status(200).json({ data: bookings });
   });
 
   return router;

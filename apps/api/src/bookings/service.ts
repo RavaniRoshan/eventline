@@ -62,3 +62,12 @@ export async function bookTickets(
     },
   );
 }
+
+export async function listMyBookings(userId: string): Promise<BookingDto[]> {
+  const bookings = await prisma.booking.findMany({
+    where: { userId },
+    include: { event: true },
+    orderBy: [{ bookedAt: 'desc' }, { id: 'desc' }],
+  });
+  return bookings.map(toBookingDto);
+}
