@@ -16,7 +16,7 @@ function findRepoRoot(start: string): string {
 }
 
 const repoRoot = findRepoRoot(dirname(fileURLToPath(import.meta.url)));
-config({ path: join(repoRoot, '.env') });
+config({ path: join(repoRoot, '.env'), quiet: true });
 
 export function databaseUrlForTests(): string {
   const testUrl = process.env.TEST_DATABASE_URL;

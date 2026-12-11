@@ -6,7 +6,8 @@ import { databaseUrlForTests } from './env.js';
 
 export default function globalSetup(): void {
   const apiRoot = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
-  execFileSync('npx', ['prisma', 'migrate', 'deploy'], {
+  const prismaBinary = join(apiRoot, '..', '..', 'node_modules', '.bin', 'prisma');
+  execFileSync(prismaBinary, ['migrate', 'deploy'], {
     cwd: apiRoot,
     stdio: 'inherit',
     env: { ...process.env, DATABASE_URL: databaseUrlForTests() },

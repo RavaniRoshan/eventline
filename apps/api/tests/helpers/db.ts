@@ -13,7 +13,8 @@ export async function resetDatabase(): Promise<void> {
     DECLARE table_record record;
     BEGIN
       FOR table_record IN
-        SELECT tablename FROM pg_tables WHERE schemaname = 'public'
+        SELECT tablename FROM pg_tables
+        WHERE schemaname = 'public' AND tablename <> '_prisma_migrations'
       LOOP
         EXECUTE 'TRUNCATE TABLE ' || quote_ident(table_record.tablename) || ' RESTART IDENTITY CASCADE';
       END LOOP;
