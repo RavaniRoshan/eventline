@@ -20,6 +20,9 @@ export default tseslint.config(
   {
     files: ['apps/api/**/*.ts', 'e2e/**/*.ts', 'scripts/**/*.mjs', '*.ts'],
     languageOptions: { globals: { ...globals.node } },
+    rules: {
+      '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
+    },
   },
   {
     files: ['apps/web/**/*.{ts,tsx}'],

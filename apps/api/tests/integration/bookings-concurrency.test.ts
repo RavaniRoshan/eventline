@@ -7,27 +7,11 @@ import { createAdmin, createOrdinaryUser } from '../helpers/auth.js';
 import { fixedClock, mutableClock } from '../helpers/clock.js';
 import { resetDatabase } from '../helpers/db.js';
 import { createEventRow } from '../helpers/events.js';
+import { waitForLockWaiter } from '../helpers/locks.js';
 
 const NOW = new Date('2027-05-01T12:00:00.000Z');
 const at = (hours: number) => new Date(NOW.getTime() + hours * 3_600_000);
 const auth = (token: string) => ({ Authorization: `Bearer ${token}` });
-
-async function waitForEventLockWaiter(timeoutMs = 10_000): Promise<void> {
-  const deadline = Date.now() + timeoutMs;
-  while (Date.now() < deadline) {
-    const rows = await prisma.$queryRaw<Array<{ one: number }>>`
-      SELECT 1 AS one
-      FROM pg_stat_activity
-      WHERE datname = current_database()
-        AND wait_event_type = 'Lock'
-        AND query LIKE '%FOR UPDATE%'
-      LIMIT 1
-    `;
-    if (rows.length > 0) return;
-    await new Promise((resolve) => setTimeout(resolve, 10));
-  }
-  throw new Error('The request never reached the event row lock');
-}
 
 describe('booking concurrency and atomicity', () => {
   beforeEach(resetDatabase);
@@ -150,7 +134,7 @@ describe('booking concurrency and atomicity', () => {
       .set(auth(token))
       .send({ tickets: 1 })
       .then((response) => response);
-    await waitForEventLockWaiter();
+    await waitForLockWaiter();
     setNow(at(2));
     release();
     await holder;
