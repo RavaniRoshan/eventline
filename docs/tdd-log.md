@@ -37,6 +37,9 @@ run. They are recorded honestly as characterization, not as TDD evidence:
 - `c4c76bd` cancellation concurrency, rollback and post-lock clock checks.
 - `6adb39d` hostile-input and rendering-safety regressions.
 - `8e44ba0`, `afef3f5` coverage-driven branch tests.
+- `e23eb37` quick-preset and filter-chip behavior: the test was written
+  after the interaction existed and initially asserted a rupee URL instead of
+  the API's paise parameter; the expectation was corrected, not the product.
 
 ## Corrections made during cycles
 
@@ -51,6 +54,9 @@ run. They are recorded honestly as characterization, not as TDD evidence:
 - `afef3f5`: a test regex omitted the word "the"; the UI message was correct.
 - `1c63bb0`: the real browser exposed a missing `AuthProvider` in the app entry
   that jsdom tests had supplied manually. Fixed in `apps/web/src/app/App.tsx`.
+- `e23eb37`: a dialog screenshot looked translucent; inspection showed the
+  capture landed mid-entrance animation, not a product defect. Playwright now
+  emulates reduced motion so captures show settled states.
 
 ## Commit convention
 

@@ -148,6 +148,17 @@ and returns `409` without returning seats again. Admin edits, seat additions and
 deletion use the same event lock, so booking, cancellation and inventory
 changes serialize consistently.
 
+### Interface design
+
+The SPA follows an editorial "listings desk" system: warm paper, dark ink, one
+deep teal, serif display type, hairline rules and a deterministic geometric
+poster for every event (derived from its code and category, with no external
+images). The system is documented in `apps/web/DESIGN.md`, with product context
+in `apps/web/PRODUCT.md` and the elevation direction in `docs/ui-redesign.md`.
+Interaction details include URL-backed filters with removable chips and quick
+presets, skeleton loading with stable results, seat meters, receipt-style
+booking confirmation, countdowns and accessible dialogs with focus management.
+
 ### Data model
 
 - `users` — normalized unique email, bcrypt hash, `USER`/`ADMIN` role.
