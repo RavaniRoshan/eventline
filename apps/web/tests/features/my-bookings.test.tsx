@@ -119,7 +119,7 @@ describe('my bookings', () => {
               bookingFixture({
                 event: {
                   ...bookingFixture().event,
-                  startsAt: new Date(NOW.getTime() - 60_000).toISOString(),
+                  startsAt: new Date(Date.now() - 60_000).toISOString(),
                   isDeleted: true,
                 },
               }),
