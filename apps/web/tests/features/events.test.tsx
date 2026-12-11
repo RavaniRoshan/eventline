@@ -136,6 +136,27 @@ describe('events catalogue', () => {
     );
   });
 
+  it('rejects inverted price bounds locally', async () => {
+    const fetchMock = stubFetch([
+      loginRoute,
+      { match: '/api/events', respond: () => jsonResponse({ data: [eventFixture()] }) },
+    ]);
+    const user = await signIn();
+    await screen.findByRole('heading', { name: 'React Summit' });
+
+    await user.type(screen.getByLabelText('Min price (₹)'), '200');
+    await user.type(screen.getByLabelText('Max price (₹)'), '100');
+    await user.click(screen.getByRole('button', { name: 'Apply filters' }));
+
+    console.log('ALERT:', screen.queryByRole('alert')?.textContent);
+    expect(
+      await screen.findByText(/minimum price must not exceed the maximum price/i),
+    ).toBeInTheDocument();
+    expect(fetchMock.mock.calls.some(([url]) => String(url).includes('minPricePaise'))).toBe(
+      false,
+    );
+  });
+
   it('shows an empty match state and recovers from a failed request', async () => {
     let eventCalls = 0;
     stubFetch([

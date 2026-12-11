@@ -147,6 +147,34 @@ describe('booking dialog', () => {
     expect(bookCalls).toBe(1);
   });
 
+  it('surfaces the confirmed amount when the price changed during booking', async () => {
+    stubFetch([
+      loginRoute,
+      {
+        match: /\/api\/events\/event-1\/book$/,
+        method: 'POST',
+        respond: () =>
+          jsonResponse(
+            {
+              data: bookingFixture({
+                unitPricePaise: 30_000,
+                totalPricePaise: 60_000,
+              }),
+            },
+            201,
+          ),
+      },
+      { match: '/api/events', respond: () => jsonResponse({ data: [eventFixture()] }) },
+    ]);
+    const { user } = await openBookingDialog();
+    await user.click(screen.getByRole('button', { name: 'Increase tickets' }));
+
+    await user.click(screen.getByRole('button', { name: 'Confirm booking' }));
+
+    expect(await screen.findByText(/price changed while you were booking/i)).toBeInTheDocument();
+    expect(screen.getByText('₹600.00')).toBeInTheDocument();
+  });
+
   it('blocks a double submit while the request is pending', async () => {
     let resolveBooking!: (response: Response) => void;
     let bookCalls = 0;
