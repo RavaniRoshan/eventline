@@ -7,6 +7,7 @@ test('an admin creates, edits, adds seats and deletes an event', async ({ page }
   await page.getByLabel('Email').fill(E2E_ADMIN.email);
   await page.getByLabel('Password', { exact: true }).fill(E2E_ADMIN.password);
   await page.getByRole('button', { name: 'Sign in' }).click();
+  await expect(page.getByRole('heading', { name: 'Upcoming events' })).toBeVisible();
 
   await page.getByRole('link', { name: 'Admin' }).click();
   await expect(page.getByRole('heading', { name: 'Manage events' })).toBeVisible();
