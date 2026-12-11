@@ -84,8 +84,7 @@ export function MyBookingsPage() {
         </div>
         {bookingsQuery.data && bookingsQuery.data.length > 0 ? (
           <p className="meta">
-            {bookingsQuery.data.length}{' '}
-            {bookingsQuery.data.length === 1 ? 'booking' : 'bookings'}
+            {bookingsQuery.data.length} {bookingsQuery.data.length === 1 ? 'booking' : 'bookings'}
           </p>
         ) : null}
       </header>
@@ -142,8 +141,8 @@ export function MyBookingsPage() {
               </div>
             ) : null}
             <p className="text-sm">
-              Cancel {cancelTarget.tickets} ticket(s) for {cancelTarget.event.name}? The seats
-              are returned to the event and this cannot be undone.
+              Cancel {cancelTarget.tickets} ticket(s) for {cancelTarget.event.name}? The seats are
+              returned to the event and this cannot be undone.
             </p>
             <dl className="space-y-1 rounded-md bg-paper px-3 py-2 text-sm">
               <div className="flex justify-between gap-4">

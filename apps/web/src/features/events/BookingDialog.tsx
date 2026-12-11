@@ -41,9 +41,7 @@ export function BookingDialog({ event, onClose }: { event: EventDto; onClose: ()
           void queryClient.invalidateQueries({ queryKey: ['events'] });
           setError(`${caught.message}. Availability has been refreshed.`);
         } else if (caught.status === 0) {
-          setError(
-            'The booking could not be confirmed. Check My bookings before trying again.',
-          );
+          setError('The booking could not be confirmed. Check My bookings before trying again.');
         } else {
           setError(caught.message);
         }
@@ -59,17 +57,10 @@ export function BookingDialog({ event, onClose }: { event: EventDto; onClose: ()
   }
 
   const priceChanged =
-    confirmed !== null &&
-    submittedTotal !== null &&
-    confirmed.totalPricePaise !== submittedTotal;
+    confirmed !== null && submittedTotal !== null && confirmed.totalPricePaise !== submittedTotal;
 
   return (
-    <Dialog
-      open
-      title="Book tickets"
-      onClose={onClose}
-      dismissible={!mutation.isPending}
-    >
+    <Dialog open title="Book tickets" onClose={onClose} dismissible={!mutation.isPending}>
       {confirmed ? (
         <div className="space-y-5" role="status">
           <div className="rounded-md border border-dashed border-line-strong bg-paper p-5">
@@ -104,8 +95,8 @@ export function BookingDialog({ event, onClose }: { event: EventDto; onClose: ()
 
           {priceChanged ? (
             <p className="rounded-md border border-warn/30 bg-warn-soft px-3 py-2 text-sm text-warn">
-              The event price changed while you were booking; the confirmed amount above is
-              what was recorded.
+              The event price changed while you were booking; the confirmed amount above is what was
+              recorded.
             </p>
           ) : null}
 
@@ -137,8 +128,8 @@ export function BookingDialog({ event, onClose }: { event: EventDto; onClose: ()
           <div className="rounded-md bg-paper px-4 py-3 text-sm">
             <p className="font-medium">{event.name}</p>
             <p className="text-muted">
-              {event.seatsAvailable} seats available for booking ·{' '}
-              {formatPaise(event.pricePaise)} each
+              {event.seatsAvailable} seats available for booking · {formatPaise(event.pricePaise)}{' '}
+              each
             </p>
           </div>
 
@@ -191,7 +182,9 @@ export function BookingDialog({ event, onClose }: { event: EventDto; onClose: ()
               Subtotal: {validQuantity ? formatPaise(displayedTotal) : 'enter a valid quantity'}
             </span>
             <span className="text-xs text-muted">
-              {tickets >= event.seatsAvailable ? 'All remaining seats' : `Max ${event.seatsAvailable}`}
+              {tickets >= event.seatsAvailable
+                ? 'All remaining seats'
+                : `Max ${event.seatsAvailable}`}
             </span>
           </div>
 

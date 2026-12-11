@@ -20,9 +20,9 @@ import { EventFormDialog } from './EventFormDialog.js';
 export function AdminEventsPage() {
   const { token } = useAuth();
   const queryClient = useQueryClient();
-  const [form, setForm] = useState<
-    { mode: 'create' } | { mode: 'edit'; event: EventDto } | null
-  >(null);
+  const [form, setForm] = useState<{ mode: 'create' } | { mode: 'edit'; event: EventDto } | null>(
+    null,
+  );
   const [seatsTarget, setSeatsTarget] = useState<EventDto | null>(null);
   const [seatsInput, setSeatsInput] = useState('5');
   const [seatsError, setSeatsError] = useState<string | null>(null);
@@ -43,9 +43,7 @@ export function AdminEventsPage() {
     },
     onError: (caught) => {
       setSeatsError(
-        caught instanceof ApiError
-          ? caught.message
-          : 'Something went wrong. Please try again.',
+        caught instanceof ApiError ? caught.message : 'Something went wrong. Please try again.',
       );
     },
   });
@@ -58,9 +56,7 @@ export function AdminEventsPage() {
     },
     onError: (caught) => {
       setDeleteError(
-        caught instanceof ApiError
-          ? caught.message
-          : 'Something went wrong. Please try again.',
+        caught instanceof ApiError ? caught.message : 'Something went wrong. Please try again.',
       );
     },
   });
@@ -78,8 +74,8 @@ export function AdminEventsPage() {
             Manage events
           </h1>
           <p className="max-w-xl text-sm text-muted">
-            Upcoming events only. Availability changes through bookings, cancellations and
-            seat additions.
+            Upcoming events only. Availability changes through bookings, cancellations and seat
+            additions.
           </p>
         </div>
         <Button onClick={() => setForm({ mode: 'create' })}>New event</Button>
@@ -134,8 +130,7 @@ export function AdminEventsPage() {
                           <span className="font-mono text-[11px] text-muted">{event.code}</span>
                         </div>
                         <p className="mt-1 text-sm text-muted">
-                          {event.venue} · {event.category} ·{' '}
-                          {formatEventDateTime(event.startsAt)}
+                          {event.venue} · {event.category} · {formatEventDateTime(event.startsAt)}
                         </p>
                       </div>
                       <p className="tnum font-display text-lg font-semibold">
@@ -265,9 +260,9 @@ export function AdminEventsPage() {
               </div>
             ) : null}
             <p className="text-sm">
-              Delete {deleteTarget.name}? It is removed from listings and can no longer be
-              booked. Existing bookings remain in history and can still be cancelled before
-              the event starts.
+              Delete {deleteTarget.name}? It is removed from listings and can no longer be booked.
+              Existing bookings remain in history and can still be cancelled before the event
+              starts.
             </p>
             <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
               <Button

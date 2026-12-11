@@ -17,11 +17,7 @@ export function ProtectedLayout() {
 
   if (!user) {
     return (
-      <Navigate
-        to="/login"
-        replace
-        state={{ from: `${location.pathname}${location.search}` }}
-      />
+      <Navigate to="/login" replace state={{ from: `${location.pathname}${location.search}` }} />
     );
   }
 
@@ -83,9 +79,7 @@ export function ProtectedLayout() {
       <footer className="border-t border-line">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-5 text-xs text-muted">
           <p>Eventline · fictional events · no payments collected</p>
-          <p className="font-mono uppercase tracking-[0.08em]">
-            Built for the Incubyte assessment
-          </p>
+          <p className="font-mono uppercase tracking-[0.08em]">Built for the Incubyte assessment</p>
         </div>
       </footer>
     </div>

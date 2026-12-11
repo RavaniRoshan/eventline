@@ -174,10 +174,7 @@ function EventGridSkeleton() {
       </p>
       <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
         {Array.from({ length: 6 }, (_, index) => (
-          <div
-            key={index}
-            className="overflow-hidden rounded-card border border-line bg-card"
-          >
+          <div key={index} className="overflow-hidden rounded-card border border-line bg-card">
             <Skeleton className="aspect-[16/10] rounded-none" />
             <div className="space-y-3 p-5">
               <Skeleton className="h-3 w-24" />
@@ -196,10 +193,7 @@ export function EventsPage() {
   const { token } = useAuth();
   const [searchParams, setSearchParams] = useSearchParams();
   const key = searchParams.toString();
-  const filters = useMemo(
-    () => filtersFromSearchParams(new URLSearchParams(key)),
-    [key],
-  );
+  const filters = useMemo(() => filtersFromSearchParams(new URLSearchParams(key)), [key]);
   const [bookingEvent, setBookingEvent] = useState<EventDto | null>(null);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const now = useNow();
@@ -235,8 +229,7 @@ export function EventsPage() {
             Upcoming events
           </h1>
           <p className="max-w-xl text-sm text-muted">
-            Find something worth leaving the house for. Every event here is fictional demo
-            data.
+            Find something worth leaving the house for. Every event here is fictional demo data.
           </p>
         </div>
       </header>
@@ -355,12 +348,7 @@ export function EventsPage() {
           <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
             {events.map((event, index) => (
               <li key={event.id}>
-                <EventCard
-                  event={event}
-                  now={now}
-                  index={index}
-                  onBook={setBookingEvent}
-                />
+                <EventCard event={event} now={now} index={index} onBook={setBookingEvent} />
               </li>
             ))}
           </ul>

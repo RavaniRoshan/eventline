@@ -30,9 +30,7 @@ export function EventCard({
       <div className="flex flex-1 flex-col gap-3.5 p-5">
         <div className="flex items-baseline justify-between gap-3">
           <span className="meta">{event.category}</span>
-          <span className="font-mono text-[11px] tracking-[0.04em] text-muted">
-            {event.code}
-          </span>
+          <span className="font-mono text-[11px] tracking-[0.04em] text-muted">{event.code}</span>
         </div>
 
         <div className="space-y-1.5">
@@ -48,9 +46,7 @@ export function EventCard({
             <CalendarIcon className="h-3.5 w-3.5 text-muted" />
             {formatEventDateTime(event.startsAt)}
           </span>
-          <span className="text-xs text-muted">
-            · {formatRelativeStart(event.startsAt, now)}
-          </span>
+          <span className="text-xs text-muted">· {formatRelativeStart(event.startsAt, now)}</span>
         </div>
 
         <div className="mt-auto space-y-3 border-t border-line pt-3.5">
@@ -61,11 +57,7 @@ export function EventCard({
             <span className="text-xs text-muted">per ticket</span>
           </div>
           <SeatMeter available={event.seatsAvailable} capacity={event.capacity} />
-          <Button
-            className="w-full"
-            disabled={soldOut || started}
-            onClick={() => onBook(event)}
-          >
+          <Button className="w-full" disabled={soldOut || started} onClick={() => onBook(event)}>
             {actionLabel}
           </Button>
         </div>

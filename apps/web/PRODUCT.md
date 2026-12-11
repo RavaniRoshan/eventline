@@ -6,10 +6,10 @@ assessment; every event is fictional demo data.
 
 **Who it serves.**
 
-- *Event-goer*: registers, browses upcoming events, filters by name, venue,
+- _Event-goer_: registers, browses upcoming events, filters by name, venue,
   category, date and price, books a whole number of seats, reviews booking
   history, cancels before the event starts.
-- *Organizer/admin*: creates and edits events, adds seat inventory, deletes
+- _Organizer/admin_: creates and edits events, adds seat inventory, deletes
   events logically, all behind a role guard.
 
 **Core jobs.**

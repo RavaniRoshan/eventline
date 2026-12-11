@@ -131,7 +131,9 @@ describe('events catalogue', () => {
     await user.click(screen.getByRole('button', { name: 'Under ₹500' }));
     await waitFor(() => {
       expect(
-        fetchMock.mock.calls.some(([url]) => String(url) === '/api/events/search?maxPricePaise=50000'),
+        fetchMock.mock.calls.some(
+          ([url]) => String(url) === '/api/events/search?maxPricePaise=50000',
+        ),
       ).toBe(true);
     });
 

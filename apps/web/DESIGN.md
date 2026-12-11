@@ -21,8 +21,7 @@ from its code and category, so the system is fully local and always coherent.
   `accent-soft #E3EFEC`, `danger #9C3527`, `danger-soft #F6E3DF`,
   `success #2F6B46`, `success-soft #E4F0E7`, `warn #8A5A1F`, `warn-soft #F4E8D6`.
 - **Type**: display = Iowan Old Style / Palatino / Georgia serif; body =
-  system sans; metadata = `ui-monospace`. Scale 12, 13, 14, 16, 18, 22, 28, 36,
-  48. Display tracking -0.02em, metadata uppercase tracking 0.08em.
+  system sans; metadata = `ui-monospace`. Scale 12, 13, 14, 16, 18, 22, 28, 36, 48. Display tracking -0.02em, metadata uppercase tracking 0.08em.
 - **Space**: 4 px base; component 8/12/16/24; section rhythm 32/48/64.
 - **Shape**: 6 px controls, 12 px cards, 20 px sheets, 999 px badges.
 - **Border**: 1 px `line`; focus 2 px `accent` with 2 px offset.

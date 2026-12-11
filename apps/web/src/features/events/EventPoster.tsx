@@ -166,7 +166,10 @@ export function EventPoster({ code, category }: { code: string; category: string
   const random = mulberry32(hashSeed(`${code}:${motif}`));
   const ground = pick(random, GROUNDS);
   const inkA = pick(random, INKS);
-  const inkB = pick(random, INKS.filter((ink) => ink !== inkA));
+  const inkB = pick(
+    random,
+    INKS.filter((ink) => ink !== inkA),
+  );
   const Motif = MOTIFS[motif];
 
   return (
@@ -180,15 +183,7 @@ export function EventPoster({ code, category }: { code: string; category: string
       >
         <rect width="320" height="200" fill={ground} />
         <Motif random={random} inkA={inkA} inkB={inkB} />
-        <rect
-          x="8"
-          y="8"
-          width="304"
-          height="184"
-          fill="none"
-          stroke={inkA}
-          strokeOpacity="0.3"
-        />
+        <rect x="8" y="8" width="304" height="184" fill="none" stroke={inkA} strokeOpacity="0.3" />
       </svg>
     </div>
   );

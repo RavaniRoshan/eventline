@@ -1,6 +1,10 @@
 import type { ReactNode, SVGProps } from 'react';
 
-function Icon({ children, className = 'h-4 w-4', ...props }: SVGProps<SVGSVGElement> & { children: ReactNode }) {
+function Icon({
+  children,
+  className = 'h-4 w-4',
+  ...props
+}: SVGProps<SVGSVGElement> & { children: ReactNode }) {
   return (
     <svg
       viewBox="0 0 24 24"
