@@ -1,4 +1,4 @@
-import type { RequestHandler } from 'express';
+import type { Request, RequestHandler } from 'express';
 import type { Role } from '@prisma/client';
 
 import { prisma } from '../db/prisma.js';
@@ -32,8 +32,14 @@ export const authenticate: RequestHandler = async (request, _response, next) => 
   }
 };
 
-export function requireRole(role: Role): RequestHandler {
-  return (request, _response, next) => {
+export function currentUser(request: Request) {
+  if (!request.user) {
+    throw new DomainError(401, 'UNAUTHORIZED', 'Authentication required');
+  }
+  return request.user;
+}
+
+export function requireRole(role: Role): RequestHandler {  return (request, _response, next) => {
     if (!request.user) {
       next(new DomainError(401, 'UNAUTHORIZED', 'Authentication required'));
       return;

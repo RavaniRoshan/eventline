@@ -1,6 +1,7 @@
 import express from 'express';
 
 import { authRouter } from './auth/routes.js';
+import { bookingsRouter } from './bookings/routes.js';
 import { eventsRouter } from './events/routes.js';
 import { systemClock, type Clock } from './shared/clock.js';
 import { errorHandler, notFoundHandler } from './shared/http/error-handler.js';
@@ -24,6 +25,7 @@ export function createApp(options: AppOptions = {}) {
 
   app.use('/api/auth', authRouter());
   app.use('/api/events', eventsRouter({ clock }));
+  app.use('/api', bookingsRouter({ clock }));
 
   app.use(notFoundHandler);
   app.use(errorHandler);
