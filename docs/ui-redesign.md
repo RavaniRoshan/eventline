@@ -72,3 +72,16 @@ animation, and any feature the assessment does not ask for.
 - Playwright journeys pass and regenerate `docs/screenshots/` at desktop and
   phone widths.
 - The render is inspected at 390 and 1280 px before the verdict.
+
+## Marketing and documentation site (`apps/site`)
+
+- Astro 7 static site: marketing home plus eight documentation pages, sharing
+  the Eventline world but in Persuade mode (a dark "stage" section, a marquee,
+  scroll-driven reveals, view transitions, fluid type scale).
+- Hand-authored CSS; no external fonts, images or services. Event posters on
+  the site reuse the same deterministic seed/motif idea as the app.
+- `cookie@2` is pinned in the site workspace: npm hoisted Express's CommonJS
+  `cookie@0.7` to the root, and Astro's ESM prerenderer resolved it instead of
+  its own copy, breaking the build. The pin keeps Astro's resolution local.
+- Verified in Chromium at 390, 768 and 1280 px with no horizontal overflow,
+  and the docs layout at 1280 px. Captures: `docs/screenshots/site-*.png`.

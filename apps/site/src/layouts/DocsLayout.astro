@@ -1,0 +1,90 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import { docsNav, flatDocs, normaliseDocPath } from '../lib/docs.js';
+
+interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+const { frontmatter, headings = [] } = Astro.props;
+const path = normaliseDocPath(Astro.url.pathname);
+const flat = flatDocs();
+const index = flat.findIndex((item) => item.href === path);
+const previous = index > 0 ? flat[index - 1] : undefined;
+const next = index >= 0 && index < flat.length - 1 ? flat[index + 1] : undefined;
+const onThisPage = (headings as Heading[]).filter((heading) => heading.depth === 2);
+---
+
+<BaseLayout
+  title={`${frontmatter.title} · Eventline docs`}
+  description={frontmatter.description ?? 'Eventline documentation.'}
+>
+  <div class="wrap docs">
+    <aside class="docs__sidebar">
+      <nav aria-label="Documentation">
+        <ul class="docs__nav">
+          {
+            docsNav.map((section) => (
+              <li>
+                <h2>{section.title}</h2>
+                <ul>
+                  {section.items.map((item) => (
+                    <li>
+                      <a
+                        href={item.href}
+                        aria-current={item.href === path ? 'page' : undefined}
+                      >
+                        {item.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </aside>
+
+    <article class="prose">
+      <slot />
+      {
+        previous || next ? (
+          <nav class="docs__pager" aria-label="Documentation pages">
+            {previous ? (
+              <a href={previous.href}>
+                <span>Previous</span>
+                <strong>{previous.label}</strong>
+              </a>
+            ) : null}
+            {next ? (
+              <a href={next.href}>
+                <span>Next</span>
+                <strong>{next.label}</strong>
+              </a>
+            ) : null}
+          </nav>
+        ) : null
+      }
+    </article>
+
+    <aside class="docs__aside">
+      {
+        onThisPage.length > 0 ? (
+          <>
+            <h2>On this page</h2>
+            <ul>
+              {onThisPage.map((heading) => (
+                <li>
+                  <a href={`#${heading.slug}`}>{heading.text}</a>
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : null
+      }
+    </aside>
+  </div>
+</BaseLayout>

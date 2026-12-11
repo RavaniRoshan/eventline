@@ -1,0 +1,13 @@
+---
+import { posterSvg } from '../lib/poster.js';
+
+interface Props {
+  code: string;
+  category: string;
+  class?: string;
+}
+
+const { code, category, class: className = '' } = Astro.props;
+---
+
+<div class:list={['poster', className]} set:html={posterSvg(code, category)} />

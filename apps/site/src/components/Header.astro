@@ -1,0 +1,29 @@
+---
+const path = Astro.url.pathname;
+const isDocs = path.startsWith('/docs');
+---
+
+<header class="masthead">
+  <div class="wrap masthead__inner">
+    <a class="brand" href="/">
+      <span class="brand__mark" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+          <path d="M3 9a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4V9Z"></path>
+          <path d="M13 7v2M13 12v2M13 17v2" stroke-dasharray="1 3"></path>
+        </svg>
+      </span>
+      Eventline
+    </a>
+
+    <div class="masthead__right">
+      <nav class="nav nav--marketing" aria-label="Primary">
+        <a href="/#product">Product</a>
+        <a href="/#interface">Interface</a>
+        <a href="/docs" aria-current={isDocs ? 'page' : undefined}>Docs</a>
+      </nav>
+      <a class="button button--primary masthead__cta" href="/docs/getting-started">
+        Run locally
+      </a>
+    </div>
+  </div>
+</header>

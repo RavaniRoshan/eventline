@@ -119,6 +119,7 @@ No payment is collected anywhere; the booking total is a record only.
 apps/
   api/   Express 5 + TypeScript + Prisma + PostgreSQL 16
   web/   React 19 + Vite 8 + Tailwind CSS 4 + React Router 7 + TanStack Query 5
+  site/  Astro 7 marketing + documentation site
 e2e/     Playwright journeys against the real API and test database
 docs/    API contract, decisions, TDD log, traceability, screenshots
 ```
@@ -158,6 +159,17 @@ in `apps/web/PRODUCT.md` and the elevation direction in `docs/ui-redesign.md`.
 Interaction details include URL-backed filters with removable chips and quick
 presets, skeleton loading with stable results, seat meters, receipt-style
 booking confirmation, countdowns and accessible dialogs with focus management.
+
+### Marketing and documentation site
+
+`apps/site` is an Astro site with a marketing home page and a full documentation
+section (setup, architecture, transactions, API, testing, design system,
+decisions). It shares Eventline's editorial language, uses hand-authored CSS
+with no external fonts or images, and adds a dark "stage" section, a CSS
+marquee, scroll-driven reveals where supported, and cross-document view
+transitions. Run it with `npm run dev:site` (http://localhost:4321).
+
+![Marketing site](docs/screenshots/site-home.png)
 
 ### Data model
 

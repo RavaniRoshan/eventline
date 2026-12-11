@@ -5,7 +5,8 @@
   "type": "module",
   "workspaces": [
     "apps/api",
-    "apps/web"
+    "apps/web",
+    "apps/site"
   ],
   "engines": {
     "node": ">=24.0.0"
@@ -21,6 +22,7 @@
     "admin:create": "npm run admin:create -w @eventline/api",
     "dev:api": "npm run dev -w @eventline/api",
     "dev:web": "npm run dev -w @eventline/web",
+    "dev:site": "npm run dev -w @eventline/site",
     "dev": "node scripts/dev.mjs",
     "test": "npm run test -w @eventline/api && npm run test -w @eventline/web",
     "test:unit": "npm run test:unit -w @eventline/api",

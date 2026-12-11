@@ -1,0 +1,288 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Poster from '../components/Poster.astro';
+
+const posters = [
+  {
+    code: 'MONSOON-01',
+    category: 'concert',
+    name: 'Monsoon Sessions: Indie Night',
+    meta: 'Concert',
+    when: '12 Jun',
+  },
+  {
+    code: 'SUMMIT-26',
+    category: 'conference',
+    name: 'React Summit Hyderabad',
+    meta: 'Conference',
+    when: '18 Jun',
+  },
+  {
+    code: 'HAMLET-09',
+    category: 'theatre',
+    name: 'Hamlet, Retold',
+    meta: 'Theatre',
+    when: '27 Jun',
+  },
+];
+
+const categories = ['Concerts', 'Conferences', 'Sport', 'Theatre', 'Workshops', 'Comedy'];
+
+const features = [
+  {
+    title: 'Filter it down',
+    body: 'Name, venue, category, date and price combine with AND. Every filter lives in the URL, with removable chips and quick presets.',
+  },
+  {
+    title: 'Know the room',
+    body: 'Seat meters and relative start times come from the server, so a stale tab never promises a seat that is gone.',
+  },
+  {
+    title: 'Commit to a receipt',
+    body: 'The unit price and total are snapshotted at booking. A later price edit never rewrites what you agreed to.',
+  },
+  {
+    title: 'Keep your word',
+    body: 'Cancel before the event starts, once, and the exact seats return. History keeps the record either way.',
+  },
+];
+
+const steps = [
+  {
+    title: 'Lock the event row',
+    body: 'Every mutation of an event - booking, cancelling, editing, adding seats, deleting - takes the same PostgreSQL row lock first.',
+  },
+  {
+    title: 'Re-read the clock and the seats',
+    body: 'Eligibility and availability are decided after the lock is held, never from a stale read that waited in a queue.',
+  },
+  {
+    title: 'Snapshot the price, write the booking',
+    body: 'Unit price and total are captured from the locked row, then the seat count is decremented and the booking inserted.',
+  },
+  {
+    title: 'Commit both or neither',
+    body: 'A failure anywhere rolls the seat change and the booking back together. There is no partial booking and no negative seat count.',
+  },
+];
+
+const stack = [
+  { label: 'Runtime', value: 'Node.js 24 · TypeScript 5.9' },
+  { label: 'API', value: 'Express 5 · Prisma · PostgreSQL 16 · Zod' },
+  { label: 'Web', value: 'React 19 · Vite 8 · Tailwind CSS 4 · TanStack Query' },
+  { label: 'Auth', value: 'JWT (HS256) · bcrypt · role resolved from the database' },
+  { label: 'Money', value: 'Integer paise (INR) · no floating-point arithmetic' },
+  { label: 'Tests', value: 'Vitest · Supertest · Testing Library · Playwright' },
+  { label: 'This site', value: 'Astro · hand-authored CSS · zero external assets' },
+];
+---
+
+<BaseLayout
+  title="Eventline - find your next room full of strangers"
+  description="Eventline is an event ticket booking system with an honest seat count: browse, filter and book concerts, conferences, theatre, sport and workshops."
+>
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <h1 class="display">Find your next <em>room full of strangers</em>.</h1>
+        <p class="lede hero__lede">
+          Eventline is a booking desk for concerts, conferences, theatre, sport and workshops -
+          with an honest seat count, a price you can see, and a receipt when you commit.
+        </p>
+        <div class="hero__actions">
+          <a class="button button--primary" href="/docs">Read the docs</a>
+          <a class="button button--ghost" href="#interface">See the interface</a>
+        </div>
+        <p class="hero__note">Fictional demo events · INR · No payments collected</p>
+      </div>
+
+      <div class="poster-stack" aria-hidden="true">
+        {
+          posters.map((poster) => (
+            <div class="poster-card">
+              <Poster code={poster.code} category={poster.category} />
+              <div class="poster-card__body">
+                <div class="poster-card__meta">
+                  <span>{poster.meta}</span>
+                  <span>{poster.when}</span>
+                </div>
+                <p class="poster-card__name">{poster.name}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      {
+        [0, 1].map(() => (
+          <div class="marquee__group">
+            {categories.map((category) => (
+              <>
+                <span>{category}</span>
+                <span class="marquee__dot">·</span>
+              </>
+            ))}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <section class="section" id="product">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>A listings desk, not a dashboard.</h2>
+        <p>
+          The event stays in front and the machinery stays behind. Browse what is on, narrow it
+          to what you actually want, and book without wondering whether the seat count is real.
+        </p>
+      </div>
+
+      <div class="split" style="margin-top: clamp(2rem, 4vw, 3rem)">
+        <figure class="shot reveal" style="margin: 0">
+          <img
+            src="/shots/events-desktop.png"
+            alt="The Eventline catalogue: filter desk above a grid of event cards, each with a generated poster, venue, date, price, seat meter and Book button."
+            width="1280"
+            height="1786"
+            loading="lazy"
+          />
+          <figcaption>
+            <strong>The catalogue.</strong> Filters, presets and availability in one view.
+          </figcaption>
+        </figure>
+
+        <div class="feature-grid reveal">
+          {
+            features.map((feature, index) => (
+              <div class="feature">
+                <span class="feature__index">{String(index + 1).padStart(2, '0')}</span>
+                <h3>{feature.title}</h3>
+                <p>{feature.body}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <section class="section" id="interface">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Every state has a face.</h2>
+        <p>
+          Loading, empty, sold out, started, conflicting, cancelled - the interface says what
+          happened and what you can do next, without a spinner standing in for an answer.
+        </p>
+      </div>
+
+      <div class="gallery">
+        <figure class="shot reveal" style="margin: 0">
+          <img
+            src="/shots/book-dialog.png"
+            alt="Booking dialog over the catalogue, showing the event name, remaining seats, a ticket stepper, the live subtotal and Confirm booking."
+            width="1280"
+            height="720"
+            loading="lazy"
+          />
+          <figcaption><strong>Book.</strong> A stepper, a live subtotal, and no double submit.</figcaption>
+        </figure>
+        <figure class="shot reveal" style="margin: 0">
+          <img
+            src="/shots/my-bookings.png"
+            alt="My bookings page with a confirmed booking row showing the poster, status badge, price snapshot and Cancel booking action."
+            width="1280"
+            height="720"
+            loading="lazy"
+          />
+          <figcaption><strong>History.</strong> Snapshot prices, status and an honest cancel.</figcaption>
+        </figure>
+        <figure class="shot reveal" style="margin: 0">
+          <img
+            src="/shots/admin-events.png"
+            alt="Admin event management list with capacity meters and Edit, Add seats and Delete actions."
+            width="1280"
+            height="942"
+            loading="lazy"
+          />
+          <figcaption><strong>Inventory.</strong> Capacity and availability, never conflated.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="stage section">
+    <div class="wrap stage__grid">
+      <div class="reveal">
+        <p class="meta">The part that matters</p>
+        <h2 style="margin-top: 1rem">Five seats. Two people. One winner.</h2>
+        <p style="margin-top: 1.25rem; max-width: 46ch">
+          Two requests can read "5 seats left" at the same instant. Eventline does not let both
+          win: a row lock serializes every mutation of an event before anything is decided.
+        </p>
+        <code class="code-line">SELECT id FROM "events" WHERE id = $1::uuid FOR UPDATE;</code>
+        <p class="pullquote">The database decides who gets the last seat - not the browser.</p>
+      </div>
+
+      <ol class="sequence reveal">
+        {
+          steps.map((step) => (
+            <li>
+              <div>
+                <h3>{step.title}</h3>
+                <p>{step.body}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Boring where it counts.</h2>
+        <p>
+          A small, typed stack with a real database and a test suite that races actual
+          connections. The interesting part is not the framework list; it is that every claim
+          here is executable.
+        </p>
+      </div>
+
+      <dl class="ledger reveal">
+        {
+          stack.map((row) => (
+            <div class="ledger__row">
+              <dt>{row.label}</dt>
+              <dd>{row.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <hr class="rule" />
+
+  <section class="section section--tight">
+    <div class="wrap cta reveal">
+      <h2>Read the field notes.</h2>
+      <p>
+        Setup, the transaction protocol, the API contract and the decisions behind them - all
+        in the docs.
+      </p>
+      <div class="cta__actions">
+        <a class="button button--primary" href="/docs">Open the docs</a>
+        <a class="button button--ghost" href="/docs/getting-started">Run it locally</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
