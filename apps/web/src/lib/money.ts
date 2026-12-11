@@ -20,3 +20,10 @@ export function parseRupeesToPaise(input: string): number | null {
     Number(match[1] ?? '0') * 100 + Number((match[2] ?? '').padEnd(2, '0'));
   return Number.isSafeInteger(paise) ? paise : null;
 }
+
+export function paiseToRupeeInput(paise: number): string {
+  if (!Number.isSafeInteger(paise)) {
+    throw new Error('Paise must be a safe integer');
+  }
+  return `${Math.floor(paise / 100)}.${String(paise % 100).padStart(2, '0')}`;
+}

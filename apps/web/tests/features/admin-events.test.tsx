@@ -1,4 +1,4 @@
-import { screen, waitFor, within } from '@testing-library/react';
+import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import type { EventDto } from '../../src/lib/types.js';
@@ -67,7 +67,9 @@ describe('admin event management', () => {
     await user.type(within(dialog).getByLabelText('Name'), 'Design Systems Live');
     await user.type(within(dialog).getByLabelText('Venue'), 'T-Hub');
     await user.type(within(dialog).getByLabelText('Category'), 'conference');
-    await user.type(within(dialog).getByLabelText('Date and time'), '2027-06-01T18:00');
+    fireEvent.change(within(dialog).getByLabelText('Date and time'), {
+      target: { value: '2027-06-01T18:00' },
+    });
     await user.type(within(dialog).getByLabelText('Price (₹)'), '1500.50');
     await user.type(within(dialog).getByLabelText('Seats available'), '25');
     await user.click(within(dialog).getByRole('button', { name: 'Create event' }));
@@ -99,7 +101,9 @@ describe('admin event management', () => {
     await user.type(within(dialog).getByLabelText('Name'), 'Design Systems Live');
     await user.type(within(dialog).getByLabelText('Venue'), 'T-Hub');
     await user.type(within(dialog).getByLabelText('Category'), 'conference');
-    await user.type(within(dialog).getByLabelText('Date and time'), '2027-06-01T18:00');
+    fireEvent.change(within(dialog).getByLabelText('Date and time'), {
+      target: { value: '2027-06-01T18:00' },
+    });
     await user.type(within(dialog).getByLabelText('Price (₹)'), 'abc');
     await user.type(within(dialog).getByLabelText('Seats available'), '25');
     await user.click(within(dialog).getByRole('button', { name: 'Create event' }));
@@ -124,7 +128,9 @@ describe('admin event management', () => {
 
     await user.click(await screen.findByRole('button', { name: 'Add seats' }));
     const dialog = await screen.findByRole('dialog', { name: /add seats/i });
-    await user.type(within(dialog).getByLabelText('Seats to add'), '5');
+    const seatsInput = within(dialog).getByLabelText('Seats to add');
+    await user.clear(seatsInput);
+    await user.type(seatsInput, '5');
     await user.click(within(dialog).getByRole('button', { name: 'Add seats' }));
 
     await waitFor(() => {

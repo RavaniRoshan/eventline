@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { formatPaise, parseRupeesToPaise } from '../../src/lib/money.js';
+import { formatPaise, paiseToRupeeInput, parseRupeesToPaise } from '../../src/lib/money.js';
 
 describe('formatPaise', () => {
   it('formats paise as exact INR without floating-point math', () => {
@@ -26,4 +26,9 @@ describe('parseRupeesToPaise', () => {
       expect(parseRupeesToPaise(input)).toBeNull();
     },
   );
+
+  it('renders paise back into an editable rupee string', () => {
+    expect(paiseToRupeeInput(150_050)).toBe('1500.50');
+    expect(paiseToRupeeInput(1)).toBe('0.01');
+  });
 });
