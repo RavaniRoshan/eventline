@@ -108,8 +108,8 @@ export function MyBookingsPage() {
               </div>
             ) : null}
             <p className="text-sm">
-              Cancel {cancelTarget.tickets} ticket(s) for {cancelTarget.event.name}? The seats
-              are returned to the event and this cannot be undone.
+              Cancel {cancelTarget.tickets} ticket(s) for {cancelTarget.event.name}? The seats are
+              returned to the event and this cannot be undone.
             </p>
             <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
               <Button

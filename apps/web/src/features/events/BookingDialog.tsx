@@ -10,13 +10,7 @@ import { formatPaise } from '../../lib/money.js';
 import type { BookingDto, EventDto } from '../../lib/types.js';
 import { bookTickets } from './api.js';
 
-export function BookingDialog({
-  event,
-  onClose,
-}: {
-  event: EventDto;
-  onClose: () => void;
-}) {
+export function BookingDialog({ event, onClose }: { event: EventDto; onClose: () => void }) {
   const { token } = useAuth();
   const queryClient = useQueryClient();
   const [ticketsInput, setTicketsInput] = useState('1');
@@ -40,9 +34,7 @@ export function BookingDialog({
           void queryClient.invalidateQueries({ queryKey: ['events'] });
           setError(`${caught.message}. Availability has been refreshed.`);
         } else if (caught.status === 0) {
-          setError(
-            'The booking could not be confirmed. Check My bookings before trying again.',
-          );
+          setError('The booking could not be confirmed. Check My bookings before trying again.');
         } else {
           setError(caught.message);
         }
@@ -61,12 +53,7 @@ export function BookingDialog({
   const displayedTotal = event.pricePaise * (Number.isFinite(tickets) ? tickets : 0);
 
   return (
-    <Dialog
-      open
-      title="Book tickets"
-      onClose={onClose}
-      dismissible={!mutation.isPending}
-    >
+    <Dialog open title="Book tickets" onClose={onClose} dismissible={!mutation.isPending}>
       {confirmed ? (
         <div className="space-y-4" role="status">
           <p className="font-semibold text-success">Booking confirmed</p>
@@ -74,13 +61,12 @@ export function BookingDialog({
             {confirmed.tickets} ticket(s) for {confirmed.event.name}.
           </p>
           <p className="text-sm">
-            Recorded total: <strong>{formatPaise(actualTotal)}</strong>. No payment is
-            collected.
+            Recorded total: <strong>{formatPaise(actualTotal)}</strong>. No payment is collected.
           </p>
           {actualTotal !== displayedTotal ? (
             <p className="text-sm text-muted">
-              The event price changed while you were booking; the confirmed amount above is
-              what was recorded.
+              The event price changed while you were booking; the confirmed amount above is what was
+              recorded.
             </p>
           ) : null}
           <Button type="button" onClick={onClose}>

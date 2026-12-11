@@ -87,13 +87,14 @@ describe('GET /api/events/search', () => {
     const response = await search(query, token);
 
     expect(response.status).toBe(200);
-    expect(response.body.data.map((event: { code: string }) => event.code)).toEqual(
-      expectedCodes,
-    );
+    expect(response.body.data.map((event: { code: string }) => event.code)).toEqual(expectedCodes);
   });
 
   it.each([
-    ['an inverted date range', `from=${encodeURIComponent(at(2).toISOString())}&to=${encodeURIComponent(at(1).toISOString())}`],
+    [
+      'an inverted date range',
+      `from=${encodeURIComponent(at(2).toISOString())}&to=${encodeURIComponent(at(1).toISOString())}`,
+    ],
     ['an inverted price range', 'minPricePaise=200&maxPricePaise=100'],
     ['a malformed price', 'minPricePaise=abc'],
     ['a fractional price', 'minPricePaise=1.5'],

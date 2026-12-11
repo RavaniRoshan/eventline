@@ -47,10 +47,7 @@ export async function listUpcomingEvents(clock: Clock): Promise<EventDto[]> {
   return events.map(toEventDto);
 }
 
-export async function searchEvents(
-  filters: SearchEventsInput,
-  clock: Clock,
-): Promise<EventDto[]> {
+export async function searchEvents(filters: SearchEventsInput, clock: Clock): Promise<EventDto[]> {
   const events = await prisma.event.findMany({
     where: {
       deletedAt: null,

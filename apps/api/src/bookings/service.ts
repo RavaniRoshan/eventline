@@ -72,10 +72,7 @@ export async function listMyBookings(userId: string): Promise<BookingDto[]> {
   return bookings.map(toBookingDto);
 }
 
-async function lockBookingRow(
-  transaction: Prisma.TransactionClient,
-  id: string,
-): Promise<boolean> {
+async function lockBookingRow(transaction: Prisma.TransactionClient, id: string): Promise<boolean> {
   const rows = await transaction.$queryRaw<Array<{ id: string }>>`
     SELECT id FROM "bookings" WHERE id = ${id}::uuid FOR UPDATE
   `;

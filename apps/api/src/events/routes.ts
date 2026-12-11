@@ -52,17 +52,12 @@ export function eventsRouter({ clock }: { clock: Clock }): Router {
     response.status(204).end();
   });
 
-  router.post(
-    '/:id/add-seats',
-    authenticate,
-    requireRole('ADMIN'),
-    async (request, response) => {
-      const { id } = parseBody(eventIdParamSchema, request.params);
-      const { seats } = parseBody(addSeatsSchema, request.body);
-      const event = await addSeats(id, seats, clock);
-      response.status(200).json({ data: event });
-    },
-  );
+  router.post('/:id/add-seats', authenticate, requireRole('ADMIN'), async (request, response) => {
+    const { id } = parseBody(eventIdParamSchema, request.params);
+    const { seats } = parseBody(addSeatsSchema, request.body);
+    const event = await addSeats(id, seats, clock);
+    response.status(200).json({ data: event });
+  });
 
   return router;
 }

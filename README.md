@@ -84,29 +84,29 @@ in `_test`.
 
 ### Useful commands
 
-| Command | Purpose |
-| --- | --- |
-| `npm run dev` | API and web dev servers together |
-| `npm run dev:api` / `npm run dev:web` | Run one side |
-| `npm run db:migrate` / `db:deploy` | Apply migrations (deploy = non-interactive) |
-| `npm run db:seed` | Insert missing demo events and an admin |
-| `npm run admin:create` | Create/refresh an admin from env credentials |
-| `npm test` | API and web test suites |
-| `npm run test:unit` / `test:integration` | API suites by scope |
-| `npm run test:e2e` | Playwright browser journeys (needs the DB) |
-| `npm run test:coverage` | Coverage for API and web |
-| `npm run lint` / `typecheck` / `build` | Static checks and production build |
-| `npm run check` | Format check, lint, typecheck, tests, build |
+| Command                                  | Purpose                                      |
+| ---------------------------------------- | -------------------------------------------- |
+| `npm run dev`                            | API and web dev servers together             |
+| `npm run dev:api` / `npm run dev:web`    | Run one side                                 |
+| `npm run db:migrate` / `db:deploy`       | Apply migrations (deploy = non-interactive)  |
+| `npm run db:seed`                        | Insert missing demo events and an admin      |
+| `npm run admin:create`                   | Create/refresh an admin from env credentials |
+| `npm test`                               | API and web test suites                      |
+| `npm run test:unit` / `test:integration` | API suites by scope                          |
+| `npm run test:e2e`                       | Playwright browser journeys (needs the DB)   |
+| `npm run test:coverage`                  | Coverage for API and web                     |
+| `npm run lint` / `typecheck` / `build`   | Static checks and production build           |
+| `npm run check`                          | Format check, lint, typecheck, tests, build  |
 
 ## Walkthrough
 
 **As a user:** register (or sign in), browse the upcoming events, narrow them
-with name/venue/category/date/price filters, open *Book* on an event, choose a
-whole number of tickets and confirm. *My bookings* shows the price snapshot,
-status and event summary; *Cancel booking* is offered only while the booking is
+with name/venue/category/date/price filters, open _Book_ on an event, choose a
+whole number of tickets and confirm. _My bookings_ shows the price snapshot,
+status and event summary; _Cancel booking_ is offered only while the booking is
 confirmed and the event has not started.
 
-**As an admin:** everything above, plus an *Admin* section listing upcoming
+**As an admin:** everything above, plus an _Admin_ section listing upcoming
 events with capacity/availability. Create an event, edit its metadata, add
 seats, or delete it. Deleting is logical: it disappears from listings and cannot
 be booked, while existing bookings stay visible and remain cancellable.
@@ -168,17 +168,17 @@ enforced by the transaction protocol and asserted by tests.
 
 The full contract with examples is in [docs/api.md](docs/api.md). Summary:
 
-| Method | Path | Access |
-| --- | --- | --- |
-| POST | `/api/auth/register`, `/api/auth/login` | public |
-| GET | `/api/events`, `/api/events/search` | authenticated |
-| POST | `/api/events` | admin |
-| PUT / DELETE | `/api/events/:id` | admin |
-| POST | `/api/events/:id/book` | authenticated |
-| POST | `/api/events/:id/add-seats` | admin |
-| GET | `/api/bookings/me` | authenticated |
-| POST | `/api/bookings/:id/cancel` | booking owner |
-| GET | `/api/health` | public |
+| Method       | Path                                    | Access        |
+| ------------ | --------------------------------------- | ------------- |
+| POST         | `/api/auth/register`, `/api/auth/login` | public        |
+| GET          | `/api/events`, `/api/events/search`     | authenticated |
+| POST         | `/api/events`                           | admin         |
+| PUT / DELETE | `/api/events/:id`                       | admin         |
+| POST         | `/api/events/:id/book`                  | authenticated |
+| POST         | `/api/events/:id/add-seats`             | admin         |
+| GET          | `/api/bookings/me`                      | authenticated |
+| POST         | `/api/bookings/:id/cancel`              | booking owner |
+| GET          | `/api/health`                           | public        |
 
 ```bash
 curl -s http://localhost:3000/api/health

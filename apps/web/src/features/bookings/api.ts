@@ -1,10 +1,7 @@
 import { apiRequest } from '../../lib/api.js';
 import type { BookingDto } from '../../lib/types.js';
 
-export function fetchMyBookings(
-  token: string | null,
-  signal?: AbortSignal,
-): Promise<BookingDto[]> {
+export function fetchMyBookings(token: string | null, signal?: AbortSignal): Promise<BookingDto[]> {
   return apiRequest<BookingDto[]>('/bookings/me', { token, signal });
 }
 

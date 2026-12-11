@@ -39,15 +39,14 @@ export function currentUser(request: Request) {
   return request.user;
 }
 
-export function requireRole(role: Role): RequestHandler {  return (request, _response, next) => {
+export function requireRole(role: Role): RequestHandler {
+  return (request, _response, next) => {
     if (!request.user) {
       next(new DomainError(401, 'UNAUTHORIZED', 'Authentication required'));
       return;
     }
     if (request.user.role !== role) {
-      next(
-        new DomainError(403, 'FORBIDDEN', 'You do not have permission to perform this action'),
-      );
+      next(new DomainError(403, 'FORBIDDEN', 'You do not have permission to perform this action'));
       return;
     }
     next();

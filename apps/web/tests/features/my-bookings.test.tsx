@@ -142,9 +142,6 @@ describe('my bookings', () => {
     await signIn({ initialPath: '/bookings' });
 
     expect(await screen.findByText(/no bookings yet/i)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /browse events/i })).toHaveAttribute(
-      'href',
-      '/events',
-    );
+    expect(screen.getByRole('link', { name: /browse events/i })).toHaveAttribute('href', '/events');
   });
 });

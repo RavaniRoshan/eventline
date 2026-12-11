@@ -33,10 +33,7 @@ export function AuthLayout({
       <section className="flex items-center justify-center px-4 py-12 sm:px-8">
         <div className="w-full max-w-md space-y-8">
           <div className="space-y-2">
-            <Link
-              to="/events"
-              className="font-display text-xl font-semibold text-accent lg:hidden"
-            >
+            <Link to="/events" className="font-display text-xl font-semibold text-accent lg:hidden">
               Eventline
             </Link>
             <h1 className="font-display text-3xl font-semibold tracking-tight">{title}</h1>

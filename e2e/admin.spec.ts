@@ -38,9 +38,7 @@ test('an admin creates, edits, adds seats and deletes an event', async ({ page }
   const editDialog = page.getByRole('dialog', { name: 'Edit event' });
   await editDialog.getByLabel('Name').fill('Crafted UI Night — Updated');
   await editDialog.getByRole('button', { name: 'Save changes' }).click();
-  await expect(
-    page.getByRole('heading', { name: 'Crafted UI Night — Updated' }),
-  ).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Crafted UI Night — Updated' })).toBeVisible();
 
   await card.getByRole('button', { name: 'Delete' }).click();
   const deleteDialog = page.getByRole('dialog', { name: 'Delete event' });

@@ -107,8 +107,14 @@ describe('POST /api/events/:id/add-seats', () => {
     const authorization = { Authorization: `Bearer ${token}` };
 
     const responses = await Promise.all([
-      request(app()).post(`/api/events/${event.id}/add-seats`).set(authorization).send({ seats: 5 }),
-      request(app()).post(`/api/events/${event.id}/add-seats`).set(authorization).send({ seats: 7 }),
+      request(app())
+        .post(`/api/events/${event.id}/add-seats`)
+        .set(authorization)
+        .send({ seats: 5 }),
+      request(app())
+        .post(`/api/events/${event.id}/add-seats`)
+        .set(authorization)
+        .send({ seats: 7 }),
     ]);
 
     expect(responses.every((response) => response.status === 200)).toBe(true);

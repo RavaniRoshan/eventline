@@ -79,10 +79,7 @@ describe('GET /api/bookings/me', () => {
       .set(auth(owner.token))
       .send({ tickets: 1 })
       .expect(201);
-    await request(app)
-      .delete(`/api/events/${event.id}`)
-      .set(auth(admin.token))
-      .expect(204);
+    await request(app).delete(`/api/events/${event.id}`).set(auth(admin.token)).expect(204);
 
     const response = await request(app).get('/api/bookings/me').set(auth(owner.token));
 

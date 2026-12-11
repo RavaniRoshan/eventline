@@ -14,11 +14,7 @@ export function ProtectedLayout() {
 
   if (!user) {
     return (
-      <Navigate
-        to="/login"
-        replace
-        state={{ from: `${location.pathname}${location.search}` }}
-      />
+      <Navigate to="/login" replace state={{ from: `${location.pathname}${location.search}` }} />
     );
   }
 
@@ -26,10 +22,7 @@ export function ProtectedLayout() {
     <div className="min-h-screen">
       <header className="border-b border-line bg-card">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-3 px-4 py-4">
-          <Link
-            to="/events"
-            className="font-display text-xl font-semibold tracking-tight text-ink"
-          >
+          <Link to="/events" className="font-display text-xl font-semibold tracking-tight text-ink">
             Eventline
           </Link>
           <nav aria-label="Primary" className="flex items-center gap-4">

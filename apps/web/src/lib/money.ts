@@ -16,8 +16,7 @@ export function parseRupeesToPaise(input: string): number | null {
   const match = /^(\d+)(?:\.(\d{1,2}))?$/.exec(cleaned);
   if (!match) return null;
 
-  const paise =
-    Number(match[1] ?? '0') * 100 + Number((match[2] ?? '').padEnd(2, '0'));
+  const paise = Number(match[1] ?? '0') * 100 + Number((match[2] ?? '').padEnd(2, '0'));
   return Number.isSafeInteger(paise) ? paise : null;
 }
 

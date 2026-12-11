@@ -110,7 +110,9 @@ describe('admin event management', () => {
 
     expect(within(dialog).getByText(/valid rupee amount/i)).toBeInTheDocument();
     expect(
-      fetchMock.mock.calls.some(([url, init]) => String(url) === '/api/events' && (init as RequestInit)?.method === 'POST'),
+      fetchMock.mock.calls.some(
+        ([url, init]) => String(url) === '/api/events' && (init as RequestInit)?.method === 'POST',
+      ),
     ).toBe(false);
   });
 

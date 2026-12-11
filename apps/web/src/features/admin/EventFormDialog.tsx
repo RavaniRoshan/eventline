@@ -56,10 +56,7 @@ export function EventFormDialog({
       seatsAvailable?: number;
     }) => {
       if (mode === 'create') {
-        return createEvent(
-          { ...payload, seatsAvailable: payload.seatsAvailable ?? 0 },
-          token,
-        );
+        return createEvent({ ...payload, seatsAvailable: payload.seatsAvailable ?? 0 }, token);
       }
       const { seatsAvailable: _seats, ...metadata } = payload;
       return updateEvent(event!.id, metadata, token);
@@ -81,11 +78,7 @@ export function EventFormDialog({
                 : (detail.field as keyof FormValues);
           fieldErrors[field] = detail.message;
         }
-        setErrors(
-          Object.keys(fieldErrors).length > 0
-            ? fieldErrors
-            : { general: caught.message },
-        );
+        setErrors(Object.keys(fieldErrors).length > 0 ? fieldErrors : { general: caught.message });
       } else {
         setErrors({ general: 'Something went wrong. Please try again.' });
       }
@@ -108,10 +101,7 @@ export function EventFormDialog({
     }
 
     const seatsAvailable = Number(values.seats);
-    if (
-      mode === 'create' &&
-      (!/^\d+$/.test(values.seats) || !Number.isInteger(seatsAvailable))
-    ) {
+    if (mode === 'create' && (!/^\d+$/.test(values.seats) || !Number.isInteger(seatsAvailable))) {
       nextErrors.seats = 'Enter a whole number of seats.';
     }
 
@@ -203,20 +193,11 @@ export function EventFormDialog({
           ) : null}
         </div>
         <div className="flex flex-col-reverse gap-3 pt-2 sm:flex-row sm:justify-end">
-          <Button
-            type="button"
-            variant="secondary"
-            onClick={onClose}
-            disabled={mutation.isPending}
-          >
+          <Button type="button" variant="secondary" onClick={onClose} disabled={mutation.isPending}>
             Keep editing
           </Button>
           <Button type="submit" disabled={mutation.isPending}>
-            {mutation.isPending
-              ? 'Saving…'
-              : mode === 'create'
-                ? 'Create event'
-                : 'Save changes'}
+            {mutation.isPending ? 'Saving…' : mode === 'create' ? 'Create event' : 'Save changes'}
           </Button>
         </div>
       </form>

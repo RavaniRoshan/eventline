@@ -29,11 +29,7 @@ export function deleteEvent(id: string, token: string | null): Promise<void> {
   return apiRequest<void>(`/events/${id}`, { method: 'DELETE', token });
 }
 
-export function addSeats(
-  id: string,
-  seats: number,
-  token: string | null,
-): Promise<EventDto> {
+export function addSeats(id: string, seats: number, token: string | null): Promise<EventDto> {
   return apiRequest<EventDto>(`/events/${id}/add-seats`, {
     method: 'POST',
     body: { seats },

@@ -62,9 +62,7 @@ describe('cancellation concurrency and atomicity', () => {
       where: { eventId: event.id, status: 'CONFIRMED' },
       _sum: { tickets: true },
     });
-    expect(storedEvent!.seatsAvailable).toBe(
-      storedEvent!.capacity - (confirmed._sum.tickets ?? 0),
-    );
+    expect(storedEvent!.seatsAvailable).toBe(storedEvent!.capacity - (confirmed._sum.tickets ?? 0));
     if (newBooking.status === 201) {
       expect(storedEvent!.seatsAvailable).toBe(2);
     } else {
@@ -159,9 +157,7 @@ describe('cancellation concurrency and atomicity', () => {
       expect(storedBooking!.status).toBe('CONFIRMED');
       expect(storedBooking!.cancelledAt).toBeNull();
     } finally {
-      await prisma.$executeRawUnsafe(
-        'DROP TRIGGER IF EXISTS fail_seat_return_trigger ON events',
-      );
+      await prisma.$executeRawUnsafe('DROP TRIGGER IF EXISTS fail_seat_return_trigger ON events');
       await prisma.$executeRawUnsafe('DROP FUNCTION IF EXISTS fail_seat_return()');
     }
   });

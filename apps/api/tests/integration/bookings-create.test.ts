@@ -166,9 +166,7 @@ describe('POST /api/events/:id/book', () => {
   it('requires authentication', async () => {
     const event = await createEventRow({ startsAt: at(24) });
 
-    const response = await request(app())
-      .post(`/api/events/${event.id}/book`)
-      .send({ tickets: 1 });
+    const response = await request(app()).post(`/api/events/${event.id}/book`).send({ tickets: 1 });
 
     expect(response.status).toBe(401);
     await expect(prisma.booking.count()).resolves.toBe(0);

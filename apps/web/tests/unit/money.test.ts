@@ -20,12 +20,9 @@ describe('parseRupeesToPaise', () => {
     expect(parseRupeesToPaise(' 1,200.05 ')).toBe(120_005);
   });
 
-  it.each(['', 'abc', '1.234', '-5', '1e3', '10.', '.5', '1.2.3'])(
-    'rejects %s',
-    (input) => {
-      expect(parseRupeesToPaise(input)).toBeNull();
-    },
-  );
+  it.each(['', 'abc', '1.234', '-5', '1e3', '10.', '.5', '1.2.3'])('rejects %s', (input) => {
+    expect(parseRupeesToPaise(input)).toBeNull();
+  });
 
   it('renders paise back into an editable rupee string', () => {
     expect(paiseToRupeeInput(150_050)).toBe('1500.50');

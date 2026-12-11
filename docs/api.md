@@ -9,7 +9,7 @@ application/json`), except `204 No Content` responses.
   `unitPricePaise` and `totalPricePaise`. Parse rupees to paise on the client;
   never send floating-point rupees.
 - **Time** is ISO 8601 with an explicit offset on input, returned as UTC
-  (`...Z`). An event is *started* when `startsAt <= now`, and started events
+  (`...Z`). An event is _started_ when `startsAt <= now`, and started events
   cannot be booked or cancelled.
 - **Event code** is trimmed and uppercased, matching `[A-Z0-9-]{3,32}`, unique
   across all events including deleted ones.
@@ -42,17 +42,17 @@ response header and is logged internally for unexpected failures.
 
 ## Status and error codes
 
-| Status | When | Common codes |
-| --- | --- | --- |
-| 400 | Malformed payload/query/id, invalid JSON, business validation | `VALIDATION_ERROR`, `MALFORMED_JSON` |
-| 401 | Missing, malformed, expired or invalid token; bad credentials | `UNAUTHORIZED`, `INVALID_CREDENTIALS` |
-| 403 | Valid user without the required role | `FORBIDDEN` |
-| 404 | Unknown or deleted resource; foreign booking | `EVENT_NOT_FOUND`, `BOOKING_NOT_FOUND`, `NOT_FOUND` |
-| 409 | Duplicate code/email, insufficient seats, started event, already cancelled | `EVENT_CODE_TAKEN`, `EMAIL_TAKEN`, `INSUFFICIENT_SEATS`, `EVENT_STARTED`, `BOOKING_ALREADY_CANCELLED` |
-| 413 | Body over 100 kb | `PAYLOAD_TOO_LARGE` |
-| 429 | Auth rate limit exceeded (per process) | `TOO_MANY_REQUESTS` |
-| 500 | Unexpected fault | `INTERNAL_ERROR` |
-| 503 | Readiness probe cannot reach the database | `SERVICE_UNAVAILABLE` |
+| Status | When                                                                       | Common codes                                                                                          |
+| ------ | -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| 400    | Malformed payload/query/id, invalid JSON, business validation              | `VALIDATION_ERROR`, `MALFORMED_JSON`                                                                  |
+| 401    | Missing, malformed, expired or invalid token; bad credentials              | `UNAUTHORIZED`, `INVALID_CREDENTIALS`                                                                 |
+| 403    | Valid user without the required role                                       | `FORBIDDEN`                                                                                           |
+| 404    | Unknown or deleted resource; foreign booking                               | `EVENT_NOT_FOUND`, `BOOKING_NOT_FOUND`, `NOT_FOUND`                                                   |
+| 409    | Duplicate code/email, insufficient seats, started event, already cancelled | `EVENT_CODE_TAKEN`, `EMAIL_TAKEN`, `INSUFFICIENT_SEATS`, `EVENT_STARTED`, `BOOKING_ALREADY_CANCELLED` |
+| 413    | Body over 100 kb                                                           | `PAYLOAD_TOO_LARGE`                                                                                   |
+| 429    | Auth rate limit exceeded (per process)                                     | `TOO_MANY_REQUESTS`                                                                                   |
+| 500    | Unexpected fault                                                           | `INTERNAL_ERROR`                                                                                      |
+| 503    | Readiness probe cannot reach the database                                  | `SERVICE_UNAVAILABLE`                                                                                 |
 
 ## Auth
 
@@ -117,13 +117,13 @@ sold-out events.
 
 Query parameters, all optional and combined with AND:
 
-| Parameter | Semantics |
-| --- | --- |
-| `name` | Case-insensitive substring |
-| `venue` | Case-insensitive substring |
-| `category` | Exact normalized slug |
-| `from`, `to` | ISO datetimes with offset; inclusive |
-| `minPricePaise`, `maxPricePaise` | Non-negative integers; inclusive |
+| Parameter                        | Semantics                            |
+| -------------------------------- | ------------------------------------ |
+| `name`                           | Case-insensitive substring           |
+| `venue`                          | Case-insensitive substring           |
+| `category`                       | Exact normalized slug                |
+| `from`, `to`                     | ISO datetimes with offset; inclusive |
+| `minPricePaise`, `maxPricePaise` | Non-negative integers; inclusive     |
 
 Unknown parameters, repeated parameters, malformed values and inverted bounds
 return `400 VALIDATION_ERROR`. Only upcoming, non-deleted events are returned.

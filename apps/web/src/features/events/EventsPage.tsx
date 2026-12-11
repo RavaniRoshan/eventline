@@ -24,10 +24,7 @@ export function EventsPage() {
   const { token } = useAuth();
   const [searchParams, setSearchParams] = useSearchParams();
   const key = searchParams.toString();
-  const filters = useMemo(
-    () => filtersFromSearchParams(new URLSearchParams(key)),
-    [key],
-  );
+  const filters = useMemo(() => filtersFromSearchParams(new URLSearchParams(key)), [key]);
   const [draft, setDraft] = useState<EventFilters>(filters);
   const [formError, setFormError] = useState<string | null>(null);
   const [bookingEvent, setBookingEvent] = useState<EventDto | null>(null);

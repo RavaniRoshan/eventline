@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
-export const isoDateTimeSchema = z
-  .iso.datetime({ offset: true })
+export const isoDateTimeSchema = z.iso
+  .datetime({ offset: true })
   .transform((value) => new Date(value));
 
 export const eventCodeSchema = z

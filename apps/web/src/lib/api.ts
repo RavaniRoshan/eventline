@@ -63,8 +63,7 @@ export async function apiRequest<T>(path: string, options: RequestOptions = {}):
   }
 
   const payload = (await response.json().catch(() => null)) as
-    | (ErrorEnvelope & { data?: unknown })
-    | null;
+    (ErrorEnvelope & { data?: unknown }) | null;
 
   if (!response.ok) {
     if (response.status === 401) unauthorizedHandler?.();

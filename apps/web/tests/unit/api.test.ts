@@ -80,9 +80,7 @@ describe('apiRequest', () => {
     const handler = vi.fn();
     setUnauthorizedHandler(handler);
 
-    await expect(apiRequest('/bookings/me', { token: 'expired' })).rejects.toBeInstanceOf(
-      ApiError,
-    );
+    await expect(apiRequest('/bookings/me', { token: 'expired' })).rejects.toBeInstanceOf(ApiError);
     expect(handler).toHaveBeenCalledOnce();
   });
 

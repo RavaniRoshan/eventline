@@ -154,9 +154,7 @@ describe('POST /api/bookings/:id/cancel', () => {
     const unknown = await request(createApp())
       .post(`/api/bookings/${unknownId}/cancel`)
       .set(auth(token));
-    const malformed = await request(createApp())
-      .post('/api/bookings/nope/cancel')
-      .set(auth(token));
+    const malformed = await request(createApp()).post('/api/bookings/nope/cancel').set(auth(token));
     const anonymous = await request(createApp()).post(`/api/bookings/${unknownId}/cancel`);
 
     expect(unknown.status).toBe(404);

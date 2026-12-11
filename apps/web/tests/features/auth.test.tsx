@@ -202,10 +202,7 @@ describe('authentication UI', () => {
     renderApp('/no-such-page');
 
     expect(screen.getByRole('heading', { name: 'Page not found' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Back to events' })).toHaveAttribute(
-      'href',
-      '/events',
-    );
+    expect(screen.getByRole('link', { name: 'Back to events' })).toHaveAttribute('href', '/events');
   });
 
   it('registers a new account and signs in', async () => {

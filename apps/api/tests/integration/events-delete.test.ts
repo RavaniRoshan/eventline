@@ -50,9 +50,7 @@ describe('DELETE /api/events/:id', () => {
       });
     expect(update.status).toBe(404);
 
-    const secondDelete = await request(app())
-      .delete(`/api/events/${event.id}`)
-      .set(authorization);
+    const secondDelete = await request(app()).delete(`/api/events/${event.id}`).set(authorization);
     expect(secondDelete.status).toBe(404);
   });
 

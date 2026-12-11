@@ -55,7 +55,10 @@ export function LoginPage() {
       footer={
         <>
           New here?{' '}
-          <Link className="font-medium text-accent underline-offset-4 hover:underline" to="/register">
+          <Link
+            className="font-medium text-accent underline-offset-4 hover:underline"
+            to="/register"
+          >
             Create an account
           </Link>
         </>

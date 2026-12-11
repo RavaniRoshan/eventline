@@ -16,9 +16,9 @@ import { EventFormDialog } from './EventFormDialog.js';
 export function AdminEventsPage() {
   const { token } = useAuth();
   const queryClient = useQueryClient();
-  const [form, setForm] = useState<
-    { mode: 'create' } | { mode: 'edit'; event: EventDto } | null
-  >(null);
+  const [form, setForm] = useState<{ mode: 'create' } | { mode: 'edit'; event: EventDto } | null>(
+    null,
+  );
   const [seatsTarget, setSeatsTarget] = useState<EventDto | null>(null);
   const [seatsInput, setSeatsInput] = useState('5');
   const [seatsError, setSeatsError] = useState<string | null>(null);
@@ -39,9 +39,7 @@ export function AdminEventsPage() {
     },
     onError: (caught) => {
       setSeatsError(
-        caught instanceof ApiError
-          ? caught.message
-          : 'Something went wrong. Please try again.',
+        caught instanceof ApiError ? caught.message : 'Something went wrong. Please try again.',
       );
     },
   });
@@ -54,9 +52,7 @@ export function AdminEventsPage() {
     },
     onError: (caught) => {
       setDeleteError(
-        caught instanceof ApiError
-          ? caught.message
-          : 'Something went wrong. Please try again.',
+        caught instanceof ApiError ? caught.message : 'Something went wrong. Please try again.',
       );
     },
   });
@@ -117,10 +113,7 @@ export function AdminEventsPage() {
                   </div>
                 </div>
                 <div className="mt-4 flex flex-wrap gap-2">
-                  <Button
-                    variant="secondary"
-                    onClick={() => setForm({ mode: 'edit', event })}
-                  >
+                  <Button variant="secondary" onClick={() => setForm({ mode: 'edit', event })}>
                     Edit
                   </Button>
                   <Button
@@ -223,9 +216,9 @@ export function AdminEventsPage() {
               </div>
             ) : null}
             <p className="text-sm">
-              Delete {deleteTarget.name}? It is removed from listings and can no longer be
-              booked. Existing bookings remain in history and can still be cancelled before the
-              event starts.
+              Delete {deleteTarget.name}? It is removed from listings and can no longer be booked.
+              Existing bookings remain in history and can still be cancelled before the event
+              starts.
             </p>
             <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
               <Button

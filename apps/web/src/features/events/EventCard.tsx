@@ -58,14 +58,12 @@ export function EventCard({
           <dd>{formatPaise(event.pricePaise)}</dd>
         </div>
         <div className="col-span-2">
-          <dd className="text-muted">{soldOut ? 'Sold out' : `${event.seatsAvailable} seats available`}</dd>
+          <dd className="text-muted">
+            {soldOut ? 'Sold out' : `${event.seatsAvailable} seats available`}
+          </dd>
         </div>
       </dl>
-      <Button
-        className="w-full"
-        disabled={soldOut || started}
-        onClick={() => onBook(event)}
-      >
+      <Button className="w-full" disabled={soldOut || started} onClick={() => onBook(event)}>
         {actionLabel}
       </Button>
     </article>

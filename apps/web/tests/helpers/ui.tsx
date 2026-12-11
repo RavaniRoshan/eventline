@@ -40,10 +40,7 @@ export function stubFetch(routes: FetchRoute[]) {
         return route.respond(url, init);
       }
     }
-    return jsonResponse(
-      { error: { code: 'NO_ROUTE', message: `No mock route for ${url}` } },
-      500,
-    );
+    return jsonResponse({ error: { code: 'NO_ROUTE', message: `No mock route for ${url}` } }, 500);
   });
   vi.stubGlobal('fetch', fetchMock);
   return fetchMock;

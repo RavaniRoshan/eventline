@@ -131,9 +131,7 @@ describe('events catalogue', () => {
     await user.click(screen.getByRole('button', { name: 'Apply filters' }));
 
     expect(await screen.findByText(/enter a valid rupee amount/i)).toBeInTheDocument();
-    expect(fetchMock.mock.calls.some(([url]) => String(url).includes('minPricePaise'))).toBe(
-      false,
-    );
+    expect(fetchMock.mock.calls.some(([url]) => String(url).includes('minPricePaise'))).toBe(false);
   });
 
   it('rejects inverted price bounds locally', async () => {
@@ -152,9 +150,7 @@ describe('events catalogue', () => {
     expect(
       await screen.findByText(/minimum price must not exceed the maximum price/i),
     ).toBeInTheDocument();
-    expect(fetchMock.mock.calls.some(([url]) => String(url).includes('minPricePaise'))).toBe(
-      false,
-    );
+    expect(fetchMock.mock.calls.some(([url]) => String(url).includes('minPricePaise'))).toBe(false);
   });
 
   it('shows an empty match state and recovers from a failed request', async () => {

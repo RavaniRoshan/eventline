@@ -66,7 +66,10 @@ describe('booking concurrency and atomicity', () => {
 
     const [booking, added] = await Promise.all([
       request(app).post(`/api/events/${event.id}/book`).set(auth(userToken)).send({ tickets: 3 }),
-      request(app).post(`/api/events/${event.id}/add-seats`).set(auth(adminToken)).send({ seats: 5 }),
+      request(app)
+        .post(`/api/events/${event.id}/add-seats`)
+        .set(auth(adminToken))
+        .send({ seats: 5 }),
     ]);
 
     expect(booking.status).toBe(201);

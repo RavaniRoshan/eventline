@@ -71,21 +71,24 @@ describe('PUT /api/events/:id', () => {
     expect(stored!.name).toBe(event.name);
   });
 
-  it.each(['seatsAvailable', 'capacity'])('rejects the %s inventory field with 400', async (field) => {
-    const { token } = await createAdmin();
-    const event = await createEventRow({ startsAt: at(24) });
+  it.each(['seatsAvailable', 'capacity'])(
+    'rejects the %s inventory field with 400',
+    async (field) => {
+      const { token } = await createAdmin();
+      const event = await createEventRow({ startsAt: at(24) });
 
-    const response = await request(app())
-      .put(`/api/events/${event.id}`)
-      .set('Authorization', `Bearer ${token}`)
-      .send(updatePayload({ [field]: 5 }));
+      const response = await request(app())
+        .put(`/api/events/${event.id}`)
+        .set('Authorization', `Bearer ${token}`)
+        .send(updatePayload({ [field]: 5 }));
 
-    expect(response.status).toBe(400);
-    expect(response.body.error.code).toBe('VALIDATION_ERROR');
-    const stored = await prisma.event.findUnique({ where: { id: event.id } });
-    expect(stored!.capacity).toBe(event.capacity);
-    expect(stored!.seatsAvailable).toBe(event.seatsAvailable);
-  });
+      expect(response.status).toBe(400);
+      expect(response.body.error.code).toBe('VALIDATION_ERROR');
+      const stored = await prisma.event.findUnique({ where: { id: event.id } });
+      expect(stored!.capacity).toBe(event.capacity);
+      expect(stored!.seatsAvailable).toBe(event.seatsAvailable);
+    },
+  );
 
   it('enforces authentication and the admin role', async () => {
     const event = await createEventRow({ startsAt: at(24) });

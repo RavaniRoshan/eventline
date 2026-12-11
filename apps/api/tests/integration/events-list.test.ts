@@ -48,9 +48,7 @@ describe('GET /api/events', () => {
       'SOON-1',
       ...tied,
     ]);
-    const soldOut = response.body.data.find(
-      (event: { code: string }) => event.code === 'SOON-1',
-    );
+    const soldOut = response.body.data.find((event: { code: string }) => event.code === 'SOON-1');
     expect(soldOut.seatsAvailable).toBe(0);
   });
 
